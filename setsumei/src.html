@@ -1,0 +1,698 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>公式LINE・Keiro 説明書</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* 1枚の説明書。スマホは縦一列、1100px以上は左に目次・右に本文。色と字は line-guide/style.css と同じ */
+:root {
+  --paper: #f7f8f6; --ink: #1d2a33; --muted: #5b6770; --line: #d5dbd9; --panel: #ffffff;
+  --accent: #1f6f78; --accent-soft: #e2efef; --stop: #b4451f; --stop-soft: #f8e6de;
+  --warn: #8a6100; --warn-soft: #fbf1d3; --code-bg: #eef2f1; --on-accent: #ffffff;
+  --you: #1d4f8a; --you-soft: #e6eef8; --shot: #ffffff;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151b1f; --ink: #e4e9ea; --muted: #9aa6ab; --line: #2f3a40; --panel: #1c242a;
+    --accent: #6cc1c8; --accent-soft: #1d3336; --stop: #f08a62; --stop-soft: #3a2219;
+    --warn: #e6c05a; --warn-soft: #33290f; --code-bg: #222c31; --on-accent: #10181b;
+    --you: #8fbcf0; --you-soft: #1c2a3c; --shot: #e9edee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151b1f; --ink: #e4e9ea; --muted: #9aa6ab; --line: #2f3a40; --panel: #1c242a;
+  --accent: #6cc1c8; --accent-soft: #1d3336; --stop: #f08a62; --stop-soft: #3a2219;
+  --warn: #e6c05a; --warn-soft: #33290f; --code-bg: #222c31; --on-accent: #10181b;
+  --you: #8fbcf0; --you-soft: #1c2a3c; --shot: #e9edee;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.85;
+  padding-block: 24px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page { max-width: 46rem; margin: 0 auto; min-width: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.3; margin: 4px 0 8px; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 900; font-size: 1.4rem; line-height: 1.4; margin: 56px 0 12px; padding-top: 12px; border-top: 3px solid var(--accent); text-wrap: balance; scroll-margin-top: 14px; }
+h2 .no { color: var(--accent); margin-right: .45em; font-variant-numeric: tabular-nums; }
+h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; margin: 28px 0 8px; text-wrap: balance; scroll-margin-top: 14px; }
+p { margin: 8px 0; }
+ul, ol { margin: 6px 0 12px; padding-left: 1.5em; }
+li { margin: 4px 0; }
+.small, .sub { color: var(--muted); font-size: .88rem; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: .9rem; color: var(--muted); letter-spacing: .04em; }
+.lead { font-size: 1.02rem; }
+
+/* 表紙 */
+.cover { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.mode { margin-top: 18px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 12px 14px; }
+.mode p { margin: 0 0 8px; font-weight: 700; }
+.mode .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.mode button { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 6px; border: 2px solid var(--accent); background: var(--panel); color: var(--accent); cursor: pointer; min-height: 44px; }
+.mode button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.mode .small { margin-top: 8px; }
+
+/* 早見表 */
+.quick { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.quick a { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink); min-width: 0; }
+.quick a span.q { min-width: 0; }
+.quick a span.go { flex: none; color: var(--accent); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.quick a:hover { border-color: var(--accent); }
+
+/* 札 */
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 0 8px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; line-height: 1.75; white-space: nowrap; }
+.t-you { background: var(--you-soft); color: var(--you); }
+.t-us { background: var(--accent-soft); color: var(--accent); }
+.t-k { background: var(--accent); color: var(--on-accent); }
+.t-l { background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); }
+
+/* 箱 */
+.box { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.box b.h { display: block; margin-bottom: 2px; }
+.box.stop { border-color: var(--stop); background: var(--stop-soft); }
+.box.stop b.h { color: var(--stop); }
+.box.warn { border-color: var(--warn); background: var(--warn-soft); }
+.box.warn b.h { color: var(--warn); }
+.box.tip { border-color: var(--accent); background: var(--accent-soft); }
+.box.tip b.h { color: var(--accent); }
+pre.copy { white-space: pre-wrap; word-break: break-word; font-family: var(--f-body); font-size: .93rem; line-height: 1.7; background: var(--code-bg); border: 1px dashed var(--line); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+
+/* 最低限の7つ */
+.must { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; counter-reset: m; }
+.must li { counter-increment: m; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 0; }
+.must li::before { content: counter(m); font-family: var(--f-display); font-weight: 900; font-size: 1.5rem; line-height: 1.3; color: var(--accent); font-variant-numeric: tabular-nums; }
+.must b.t { display: block; font-family: var(--f-display); font-size: 1.05rem; line-height: 1.5; }
+.must a { white-space: nowrap; font-size: .9rem; }
+
+/* 流れ */
+.flow { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; margin: 10px 0; }
+.flow .n { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .95rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.flow .b { border-bottom: 1px dashed var(--line); padding: 4px 0 10px; margin-bottom: 4px; min-width: 0; }
+.flow .b b.t { display: block; }
+
+/* しくみの図 */
+.map { display: grid; gap: 8px; margin: 14px 0; }
+.map .row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.map .node { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+.map .node b { display: block; font-family: var(--f-display); }
+.map .node.k { border: 2px solid var(--accent); }
+.map .node.l { border: 2px solid var(--ink); }
+.map .arrow { text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.3; }
+
+/* 表 */
+.tw { overflow-x: auto; margin: 10px 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--panel); }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); font-weight: 700; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kv td:first-child { font-weight: 700; background: var(--code-bg); min-width: 7.5em; }
+
+/* 画面 */
+figure { margin: 14px 0; min-width: 0; }
+figure img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--shot); }
+figcaption { font-size: .86rem; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+figcaption b { color: var(--ink); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.shots figure { margin: 0; }
+.pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pair figure { margin: 0; }
+
+/* よくある質問 */
+details { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; margin: 8px 0; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 700; list-style-position: outside; margin-left: 1.2em; }
+details > div { padding: 0 14px 12px; border-top: 1px dashed var(--line); }
+.checks { list-style: none; padding: 0; }
+.checks li { padding-left: 1.9em; position: relative; }
+.checks li::before { content: ""; position: absolute; left: .2em; top: .45em; width: 1em; height: 1em; border: 2px solid var(--accent); border-radius: 3px; }
+
+/* 目次 */
+.toc { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 12px 16px; margin: 18px 0 0; }
+.toc b { font-family: var(--f-display); }
+.toc ol { margin: 6px 0 0; padding-left: 1.6em; columns: 2; column-gap: 20px; font-size: .92rem; }
+.toc li { break-inside: avoid; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* 使い分け */
+:root[data-mode="keiro"] .only-line, :root[data-mode="line"] .only-keiro { display: none; }
+
+/* PC */
+@media (min-width: 700px) {
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map .row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .map .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .page { max-width: 1320px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  .cover { grid-column: 1 / -1; }
+  .toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow: auto; margin-top: 24px; }
+  .toc ol { columns: 1; }
+  main { min-width: 0; }
+  main > section:first-child h2 { margin-top: 24px; }
+  .must { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main p, main li { max-width: 62rem; }
+}
+.phone-strip img { max-width: 420px; width: 100%; height: auto; }
+</style>
+
+<div class="page">
+
+<header class="cover">
+  <div class="brand">株式会社しっとる</div>
+  <h1>公式LINE・Keiro 説明書</h1>
+  <p class="lead">当社が構築した公式LINEを、お店で使っていただくための説明書です。作るまでの流れ、最初にやること、ふだんの使い方、料金、困ったときの見方を、この1枚にまとめました。</p>
+  <p class="small">最終更新 2026年12月4日　画面の写真は当社のアカウントで撮った見本です。お店の画面とは、名前や数字が違います。</p>
+
+  <div class="mode" role="group" aria-label="お使いの形を選ぶ">
+    <p>お使いの形を選んでください。その形に合う説明だけが出ます。</p>
+    <div class="btns">
+      <button type="button" id="mode-keiro" data-mode="keiro" aria-pressed="true">公式LINEとKeiro（ケイロ）</button>
+      <button type="button" id="mode-line" data-mode="line" aria-pressed="false">公式LINEだけ</button>
+    </div>
+    <p class="small">分からないときは「公式LINEとKeiro」のままで大丈夫です。当社が構築した公式LINEは、Keiroをつないだ形が基本です。当社から <a href="https://keiro.s-toru.com" target="_blank" rel="noopener">keiro.s-toru.com</a> のログインのご案内が届いていれば、Keiroをお使いです。</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <b>目次</b>
+  <ol>
+    <li><a href="#quick">知りたいことから探す</a></li>
+    <li><a href="#must">これだけは知っておいてください</a></li>
+    <li><a href="#shikumi">しくみ</a></li>
+    <li><a href="#nagare">できあがるまでの流れ</a></li>
+    <li><a href="#shotai">当社を招待する手順</a></li>
+    <li><a href="#saisho">最初に1回だけやること</a></li>
+    <li><a href="#henshin">メッセージに返事をする</a></li>
+    <li><a href="#haishin">お知らせを送る</a></li>
+    <li><a href="#fuyasu">友だちを増やす</a></li>
+    <li><a href="#jidou">自動で動いているもの</a></li>
+    <li><a href="#sawaranai">さわらないでほしいところ</a></li>
+    <li><a href="#kaeru">お店の情報・スタッフを変える</a></li>
+    <li><a href="#ryoukin">料金と、送れる数</a></li>
+    <li><a href="#irai">直したいとき・困ったとき</a></li>
+    <li><a href="#faq">よくあるご質問</a></li>
+    <li><a href="#kotoba">言葉の説明</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="box tip"><b class="h">全部を読まなくて大丈夫です。</b>はじめての方は、<a href="#must">2章</a>（知っておくこと）と <a href="#saisho">6章</a>（最初に1回だけやること）の2つだけ読んでください。あとは、困ったときに下の1章から探せます。</div>
+
+<section>
+<h2 id="quick"><span class="no">1</span>知りたいことから探す</h2>
+<p>当社によくいただくご質問です。押すと、答えのところへ進みます。</p>
+<ul class="quick">
+  <li><a href="#shotai"><span class="q">当社を管理者に招待する手順は</span><span class="go">5章へ</span></a></li>
+  <li><a href="#henshin-miwake"><span class="q">このメッセージには返事が要るのか</span><span class="go">7章へ</span></a></li>
+  <li><a href="#faq-2kai"><span class="q">同じ文がお客様に2回届く</span><span class="go">15章へ</span></a></li>
+  <li><a href="#faq-keyboard"><span class="q">お客様が「文字を打つ所が無い」と言う</span><span class="go">15章へ</span></a></li>
+  <li><a href="#tsuusuu"><span class="q">月に何通まで送れるのか</span><span class="go">13章へ</span></a></li>
+  <li><a href="#ryoukin"><span class="q">料金はいつから、いくらかかるのか</span><span class="go">13章へ</span></a></li>
+  <li><a href="#fuyasu"><span class="q">QRコードはどこに貼ればよいか</span><span class="go">9章へ</span></a></li>
+  <li><a href="#faq-coupon"><span class="q">クーポンの中身を変えたい</span><span class="go">15章へ</span></a></li>
+  <li><a href="#kaeru"><span class="q">営業時間・料金が変わった</span><span class="go">12章へ</span></a></li>
+  <li><a href="#staff"><span class="q">返信するスタッフを増やしたい</span><span class="go">12章へ</span></a></li>
+  <li><a href="#irai"><span class="q">文やメニューを直してほしい</span><span class="go">14章へ</span></a></li>
+  <li><a href="#faq-yameru"><span class="q">やめたい・プランを変えたい</span><span class="go">15章へ</span></a></li>
+</ul>
+</section>
+
+<section>
+<h2 id="must"><span class="no">2</span>これだけは知っておいてください</h2>
+<p>ここだけ読めば、使い始められます。くわしくは各章に書いています。</p>
+<ol class="must">
+  <li><div><b class="t">公式LINEはお店のものです</b>当社は「管理者」として入り、設定を行います。契約が終わっても、アカウントと友だちはお店に残ります。<a href="#shotai">5章</a></div></li>
+  <li><div><b class="t">お店でやることは3つだけです</b>届いたメッセージに返事をする。月に1〜2回お知らせを送る。QRコードを貼って友だちを増やす。<a href="#henshin">7章</a> <a href="#haishin">8章</a> <a href="#fuyasu">9章</a></div></li>
+  <li><div><b class="t">「応答設定」のスイッチは変えないでください</b>変えると、案内が届かなくなったり、同じ文が2回届いたりします。<a href="#sawaranai">11章</a></div></li>
+  <li><div><b class="t">送れる数には、月ごとの上限があります</b>LINEの無料のプランは月200通までです。友だち100人に1回送ると100通です。<a href="#tsuusuu">13章</a></div></li>
+  <li><div><b class="t">お支払い先は2つです</b><span class="only-keiro">Keiroの利用料は当社へ。</span>LINEの有料プランを使う場合の料金は、LINEヤフー社へのお支払いです。<a href="#ryoukin">13章</a></div></li>
+  <li><div><b class="t">クーポンとショップカードは、作る前にご相談ください</b>保存したあとは、中身を直せないものがあります。<a href="#faq-coupon">15章</a></div></li>
+  <li><div><b class="t">困ったら、画面の写真を当社とのLINEに送ってください</b>お電話でのご案内は行っていません。画面を見ながら、文字でお答えします。<a href="#irai">14章</a></div></li>
+</ol>
+<div class="box"><b class="h">当社から、パスワード・暗証番号・カード番号をお聞きすることはありません。</b>聞かれても答えないでください。</div>
+</section>
+
+<section>
+<h2 id="shikumi"><span class="no">3</span>しくみ</h2>
+<p class="only-keiro">公式LINEは、お店とお客様がやり取りする場所です。Keiro（ケイロ）は、その公式LINEにつないで使う当社の管理画面です。自動のご案内を送り、どの宣伝から友だちが来たかを数えます。</p>
+<p class="only-line">公式LINEは、お店とお客様がやり取りする場所です。ふだんのLINEとは別の「LINE公式アカウント」というアプリで使います。</p>
+
+<div class="map" role="img" aria-label="お客様が入口から友だち追加し、公式LINEでやり取りする流れ">
+  <div class="row three">
+    <div class="node"><b>入口</b>店頭のQRコード、Instagram、ホームページ、チラシ、広告</div>
+    <div class="node l"><b>お店の公式LINE</b>お客様がLINEで見る画面。あいさつ、下のメニュー、トーク</div>
+    <div class="node"><b>お客様</b>メニューを押す。質問を送る。ご予約のご連絡をする</div>
+  </div>
+  <div class="arrow">お客様が入口から友だち追加すると、公式LINEであいさつと案内が届きます</div>
+  <div class="row two">
+    <div class="node k only-keiro"><b>Keiro（当社の管理画面）</b>あいさつ、自動の返事、順番に届く案内、下のメニューを動かします。入口ごとの人数も数えます</div>
+    <div class="node only-line"><b>LINEの管理画面</b>あいさつ、自動の返事、下のメニューを設定する場所です。当社が最初に設定します</div>
+    <div class="node"><b>お店</b>自動で答えられない質問に返事をします。月に1〜2回、お知らせを送ります</div>
+  </div>
+</div>
+
+<div class="tw only-keiro"><table>
+  <tr><th>やること</th><th>使う画面</th></tr>
+  <tr><td>お客様への返事</td><td>「LINE公式アカウント」アプリのチャット（<a href="#henshin">7章</a>）</td></tr>
+  <tr><td>お知らせを送る</td><td>Keiroの「一斉配信」</td></tr>
+  <tr><td>あいさつ・自動の返事・下のメニュー</td><td>Keiroで動いています。直すときは当社へ</td></tr>
+  <tr><td>友だち追加の入口</td><td>Keiroの「計測リンク」。宣伝ごとに別のQRコードを使います</td></tr>
+  <tr><td>数字を見る</td><td>Keiroのホーム</td></tr>
+  <tr><td>住所・営業時間などお店の情報</td><td>LINEの管理画面の「ビジネスプロフィール」</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2 id="nagare"><span class="no">4</span>できあがるまでの流れ</h2>
+<p><span class="tag t-you">お店</span>はお店にお願いすること、<span class="tag t-us">当社</span>は当社が行うことです。</p>
+<div class="flow"><div class="n">1</div><div class="b"><b class="t"><span class="tag t-you">お店</span>申込フォームに記入する</b>お店の情報、メニューと料金、写真とロゴを送っていただきます。分かるところだけで大丈夫です。</div></div>
+<div class="flow"><div class="n">2</div><div class="b"><b class="t"><span class="tag t-us">当社</span>構築案と、確認のお願いを送る</b>あいさつの文、下のメニュー、自動の返事の案をお送りします。お店の方にしか決められないことだけ、お聞きします。</div></div>
+<div class="flow"><div class="n">3</div><div class="b"><b class="t"><span class="tag t-you">お店</span>確認して返事をする</b>直したいところは、言葉で送ってください。当社で直します。</div></div>
+<div class="flow"><div class="n">4</div><div class="b"><b class="t"><span class="tag t-you">お店</span>当社を「管理者」として招待する</b>すでに公式LINEをお持ちの場合だけです。手順は<a href="#shotai">5章</a>です。お持ちでない場合は、当社がアカウントを作ります。</div></div>
+<div class="flow"><div class="n">5</div><div class="b"><b class="t"><span class="tag t-us">当社</span>中身を入れる</b>あいさつ、自動の返事、下のメニュー<span class="only-keiro">、順番に届く案内、宣伝ごとの入口</span>を設定します。</div></div>
+<div class="flow"><div class="n">6</div><div class="b"><b class="t"><span class="tag t-you">お店</span>スマートフォンで確かめる</b>友だち追加して、届く文とメニューを見ていただきます。確かめる所は下の表です。</div></div>
+<div class="flow"><div class="n">7</div><div class="b"><b class="t"><span class="tag t-us">当社</span>納品する</b>友だち追加のQRコード、設定した内容のまとめ<span class="only-keiro">、Keiroのログインのご案内</span>をお送りします。</div></div>
+
+<h3>始める前に教えてほしいこと</h3>
+<ul>
+  <li><b>ほかの配信ツールを使っているか。</b>Lステップなど、ほかのツールや前の業者の設定がつながっている場合は、先に教えてください。切り替えると、そのツールは止まります。</li>
+  <li><b>今のあいさつ・自動の返事・メニューを残したいか。</b>入れ替える前に、今の内容を控えてからご相談します。</li>
+  <li><b>今お使いの宣伝。</b>チラシ、Instagram、ホームページ、広告など。<span class="only-keiro">宣伝ごとの入口を作ります。</span></li>
+  <li class="only-keiro"><b>Keiroにログインする方のメールアドレス。</b>ログインのご案内をお送りします。</li>
+</ul>
+
+<h3>できあがったら確かめる所</h3>
+<ul class="checks">
+  <li>友だち追加すると、すぐにあいさつが届く</li>
+  <li>トーク画面の下にメニューが出て、押すと案内が返る。リンクのボタンは正しいページが開く</li>
+  <li>お店の名前、住所、電話番号、営業時間、料金に間違いがない</li>
+  <li>言い回しで気になるところがない</li>
+</ul>
+<div class="box"><b class="h">すでに友だちになっている方には、あいさつは届きません。</b>あいさつと、友だち追加のあとの案内は、これから友だち追加した方にだけ届きます。今の友だちへは、新しくなったことを知らせるお知らせを送ります。文は当社が下書きします。</div>
+</section>
+
+<section>
+<h2 id="shotai"><span class="no">5</span>当社を招待する手順</h2>
+<p>すでに公式LINEをお持ちのお店だけ、行ってください。スマートフォンの「LINE公式アカウント」アプリで、2分ほどで終わります。</p>
+<div class="shots four">
+  <figure><img src="{{img:line-guide/img/kengen/k1_home.jpg|420}}" alt="ホーム画面。設定の歯車に赤い枠"><figcaption><b>1</b>　アプリを開き、お店のアカウントを選びます。ホームの「設定」を押します</figcaption></figure>
+  <figure><img src="{{img:line-guide/img/kengen/k2_settings.jpg|420|0,0,854,1100}}" alt="設定画面。権限に赤い枠"><figcaption><b>2</b>　「権限」を押します</figcaption></figure>
+  <figure><img src="{{img:line-guide/img/kengen/k3_members.jpg|420|0,0,854,1100}}" alt="権限管理の画面。メンバーを追加に赤い枠"><figcaption><b>3</b>　「メンバーを追加」を押します</figcaption></figure>
+  <figure><img src="{{img:line-guide/img/kengen/k4_add.jpg|420}}" alt="メンバーを追加の画面。管理者とURLを発行に赤い枠"><figcaption><b>4</b>　いちばん上を「管理者」に変えて、下の「URLを発行」を押します</figcaption></figure>
+</div>
+<p><b>5</b>　出てきたURLをコピーして、当社とのLINEに貼り付けて送ってください。これで終わりです。</p>
+<div class="box warn"><b class="h">うまくいかないとき</b>
+<ul>
+  <li><b>URLは24時間で使えなくなります。</b>発行したら、その日のうちに送ってください。1つのURLは1人しか使えません。</li>
+  <li><b>「権限」や「メンバーを追加」が出ない。</b>お使いのLINEが管理者になっていません。アカウントを作った方（オーナーの方や前の担当の方）にお願いしてください。</li>
+  <li><b>最初は「運用担当者」になっています。</b>「管理者」に変えてから発行してください。運用担当者のままだと、当社で設定できないところが残ります。</li>
+</ul></div>
+<p class="small">パソコンでは <a href="https://manager.line.biz/" target="_blank" rel="noopener">manager.line.biz</a> にログインし、右上の「設定」→ 左の「権限管理」→「メンバーを追加」です。同じ手順を1ページにしたものは <a href="https://shittoruad-gif.github.io/line-guide/kengen/" target="_blank" rel="noopener">公式LINE 権限の付け方</a> にあります。</p>
+</section>
+
+<section>
+<h2 id="saisho"><span class="no">6</span>最初に1回だけやること</h2>
+<ul class="checks">
+  <li><b>「LINE公式アカウント」のアプリを入れる。</b>App Store・Google Playで「LINE公式アカウント」と検索します。ふだんのLINEとは別のアプリです。ご自分のLINEでログインし、お店のアカウントを選びます。</li>
+  <li><b>通知をオンにする。</b>アプリの「設定」→「通知」でオンにします。オフのままだと、ご予約やお問い合わせに気づけません。</li>
+  <li class="only-keiro"><b>Keiroにログインする。</b><a href="https://keiro.s-toru.com" target="_blank" rel="noopener">keiro.s-toru.com</a> を開き、ご案内したメールアドレスとパスワードを入れます。スマートフォンのホーム画面に追加しておくと便利です。</li>
+  <li class="only-keiro"><b>お支払い方法を登録する。</b>Keiroの画面の上に出る案内から登録します。無料の期間中は請求されません。<b>お名前とメールアドレスは、Keiroのログインと同じものを入れてください。</b>別のメールアドレスだと、登録がKeiroに反映されません。</li>
+  <li><b>ご自分のLINEで友だち追加してみる。</b>お客様に何が届くかを、一度見ておいてください。</li>
+  <li><b>QRコードを貼る。</b>貼ったら、ご自分のスマートフォンで読み取って、友だち追加の画面が出るか確かめてください。貼る場所は<a href="#fuyasu">9章</a>です。</li>
+</ul>
+<div class="pair">
+  <figure><img src="{{img:line-guide/img/hajimete/h1_home_top.jpg|640}}" alt="LINE公式アカウントアプリのホーム。無料メッセージの残りに赤い枠"><figcaption>「LINE公式アカウント」アプリのホーム。赤い枠が、今月送った数と上限です</figcaption></figure>
+  <figure class="only-keiro"><img src="{{img:keiro/public/manual-assets/shot_login.png|640|150,0,620,554}}" alt="Keiroのログイン画面"><figcaption>Keiroのログイン画面。パスワードを忘れたときは、下の「パスワードを忘れた場合」から設定し直せます</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2 id="henshin"><span class="no">7</span>メッセージに返事をする</h2>
+<p>1日1回、届いたメッセージを見てください。お店で毎日やることは、これだけです。</p>
+
+<h3 id="henshin-miwake">返事が要るもの、要らないもの</h3>
+<div class="tw"><table>
+  <tr><th>届いた内容</th><th>返事</th></tr>
+  <tr><td>「ご予約」「料金」「アクセス」のような短い言葉で、すぐあとに自動の返事が付いている</td><td><b>要りません。</b>お客様が下のメニューのボタンを押したときのものです</td></tr>
+  <tr><td>「今日の夕方は空いていますか」のように、お客様がご自分で打った文</td><td><b>要ります。</b>お店から返事をしてください</td></tr>
+</table></div>
+<p>自動の返事が先に返っていても、お客様が続けて質問を書いていたら、続きは手で返してください。</p>
+
+<h3>返事のしかた</h3>
+<p>返事は、スマートフォンの「LINE公式アカウント」アプリで行います。ふだんのLINEで返事をするのと、同じ感覚で使えます。</p>
+<ol>
+  <li>アプリのいちばん下にある「チャット」（ふきだしのマーク）を押す</li>
+  <li>届いたお客様のトークを押して開く</li>
+  <li>下の欄に文字を打って送る。そのままお客様のLINEに届きます</li>
+</ol>
+<figure class="phone-strip"><img src="{{img:line-guide/img/hajimete/h2_tab_chat.jpg|854}}" alt="LINE公式アカウントアプリのいちばん下の並び。左から2番目のふきだしのマークに赤い枠"><figcaption>アプリのいちばん下。赤い枠のふきだしのマークが「チャット」です</figcaption></figure>
+<p>入力欄の横の「定型文」から、当社で用意した文を選ぶと早く返せます。【】の中（お名前・日付・時刻）を書き換えてから送ってください。</p>
+<p class="small">チャットを押しても、お客様のトークが出てこないときは、その画面の写真を当社に送ってください。当社で設定を確かめます。</p>
+<div class="only-keiro">
+<h3>パソコンで返したいとき</h3>
+<p>Keiroの「受信箱」でも返事ができます。ただし、Keiroの受信箱から送った返事は、1通ごとに月の送れる数に数えられます（<a href="#tsuusuu">13章</a>）。アプリのチャットで送った返事は数えられないので、ふだんはアプリのチャットをお使いください。</p>
+<figure><img src="{{img:keiro/public/manual-assets/shot_inbox.png|760}}" alt="Keiroの受信箱。左にお客様の一覧、右にトーク"><figcaption>Keiroの「受信箱」。左でお客様を選び、右下の欄に文を書いて「返信」を押します。赤い数字は、まだ読んでいないメッセージの数です（お名前とやり取りは見本です）</figcaption></figure>
+</div>
+<div class="only-line">
+<figure><img src="{{img:line-guide/img/51_reply_new.jpg|900|0,100,1456,840}}" alt="定型文を作る画面"><figcaption>定型文は、パソコンのチャットの「チャット設定」→「定型文」で増やせます（画面の文はたとえです）</figcaption></figure>
+</div>
+
+<h3>すぐに答えられないとき</h3>
+<p>次の文だけ先に送ってください。待たされていることが分かれば、お客様は待てます。</p>
+<pre class="copy">お問い合わせありがとうございます。
+確認してあらためてご連絡いたしますので、少々お待ちください。</pre>
+<p><b>同じ質問が3回来たら、当社に教えてください。</b>自動で返事が返るように足します。</p>
+</section>
+
+<section>
+<h2 id="haishin"><span class="no">8</span>お知らせを送る</h2>
+<p>公式LINEは、何も送らないと忘れられます。月に1〜2回、友だちにお知らせを送ってください。</p>
+<div class="tw"><table>
+  <tr><th>時期</th><th>送る内容</th></tr>
+  <tr><td>月のはじめ</td><td>今月のお知らせ、キャンペーン、休みの日</td></tr>
+  <tr><td>月の半ば</td><td>役に立つ話（季節の困りごと、選び方、使い方）</td></tr>
+</table></div>
+<p>売り込みばかりだと、ブロックされます。2回のうち1回は、役に立つだけの話にしてください。</p>
+
+<h3>送り方</h3>
+<div class="only-keiro">
+<ol>
+  <li>Keiroの「一斉配信」を開く</li>
+  <li>文を書く。文の中に <b>{name}</b> と半角で書くと、届くときにお客様のお名前に変わります（使わなくても送れます）</li>
+  <li>送る相手を選ぶ。ふつうは「全員」のままで大丈夫です。「初めての方だけ」のように分けて送りたいときは、当社にご相談ください</li>
+  <li>日時を入れて予約する。空のままだと、すぐに送られます</li>
+</ol>
+<figure><img src="{{img:keiro/public/manual-assets/shot_broadcast.png|760}}" alt="Keiroの一斉配信の画面"><figcaption>Keiroの「一斉配信」。上で文を書き、相手と日時を選びます。下に、送ったお知らせと予約中のお知らせが並びます（内容は見本です）</figcaption></figure>
+</div>
+<div class="only-line">
+<ol>
+  <li>パソコンの管理画面で「メッセージ配信」→「メッセージを作成」（アプリでは「メッセージを配信する」）</li>
+  <li>文を入れたら、まず「下書き保存」</li>
+  <li>「テスト配信」で、ご自分のスマートフォンにだけ送って見え方を確かめる</li>
+  <li>よければ、配信日時を選んで「配信」</li>
+</ol>
+<figure><img src="{{img:line-guide/img/60_draft.jpg|900|0,100,1456,840}}" alt="メッセージ配信の画面"><figcaption>左上に「下書き保存」「テスト配信」、右上に「配信」があります。配信日時が「今すぐ配信」のまま「配信」を押すと、友だち全員にすぐ届きます</figcaption></figure>
+</div>
+<div class="box stop"><b class="h">送ったお知らせは取り消せません。</b>送る前に、相手・日時・文・リンクを確かめてください。迷ったら、下書きのまま当社に「見てほしい」と送ってください。</div>
+
+<h3>文を書くときの決まり</h3>
+<ul>
+  <li><b>金額・日付・商品名は、確かめてから書く。</b>迷ったら金額を書かず「詳しくは店頭で」とします。</li>
+  <li><b>「必ず治る」「効果があります」と書かない。</b>「〜のご相談を承っています」のように書きます。法律で決まっています。</li>
+  <li><b>やっていないメニューの名前を書かない。</b></li>
+  <li><b>最後に、次にしてほしいことを1つ書く。</b>予約する、来店する、のどちらかです。</li>
+</ul>
+<p>文づくりを当社がお手伝いする契約の場合は、当社が下書きをお送りします。お店で見て「これで送ってよい」とお返事をいただいてから送ります。</p>
+</section>
+
+<section>
+<h2 id="fuyasu"><span class="no">9</span>友だちを増やす</h2>
+<div class="tw"><table>
+  <tr><th>貼る場所</th><th>ひとこと</th></tr>
+  <tr><td>店頭（レジ横、受付、テーブル）</td><td>お会計のときに「LINEでご予約とお知らせを受け取れます」と声をかけます。これがいちばん増えます</td></tr>
+  <tr><td>Instagram</td><td>プロフィールのリンクに入れます</td></tr>
+  <tr><td>ホームページ、Googleのお店の情報</td><td>友だち追加のボタンやリンクを置きます</td></tr>
+  <tr><td>チラシ、名刺、ショップカード</td><td>QRコードを印刷します</td></tr>
+</table></div>
+
+<div class="only-keiro">
+<h3>入口は、宣伝ごとに分けて使ってください</h3>
+<p>お渡ししたQRコードとリンクは、貼る場所ごとに別のものです。見た目は似ていますが、中身が違います。Keiroは、どの入口から友だちが来たかを数えています。</p>
+<div class="box stop"><b class="h">どこにでも同じQRコードを貼らないでください。</b>店頭用を Instagram にも使うと、どこから来た友だちかが分からなくなります。新しいチラシや広告を作るときは、当社に「入口を1つ作ってほしい」とご連絡ください。</div>
+<figure><img src="{{img:keiro/public/manual-assets/shot_links.png|760}}" alt="Keiroの計測リンクの一覧"><figcaption>Keiroの「計測リンク」。宣伝ごとに1行あり、押された数と、友だち追加の数が並びます（数字は見本です）</figcaption></figure>
+<figure><img src="{{img:keiro/public/manual-assets/shot_dashboard.png|760|0,0,760,640}}" alt="Keiroのホーム。友だち数と、宣伝ごとの友だち追加数"><figcaption>Keiroのホーム。上に今の友だちの数、下の表に「どの宣伝から何人来たか」が出ます。数字の多い宣伝に、手間とお金をかけてください（数字は見本です）</figcaption></figure>
+<p class="small">店内のQRコードや、Instagramのプロフィールから来た方などは、「不明」に入ることがあります。全員の入口が分かるわけではありません。</p>
+</div>
+<div class="only-line">
+<p>友だちの人数は、管理画面のホームと「分析」で見られます。だれがブロックしたかは分かりません。人数だけ分かります。</p>
+</div>
+</section>
+
+<section>
+<h2 id="jidou"><span class="no">10</span>自動で動いているもの</h2>
+<p>次のものは、当社が最初に設定しています。「こういうものが動いている」と知っておいていただければ大丈夫です。</p>
+<div class="tw"><table class="kv">
+  <tr><td>あいさつ</td><td>友だち追加した直後に届く、最初のメッセージです</td></tr>
+  <tr><td>下のメニュー</td><td>トーク画面の下に出る大きなボタンです（リッチメニューと呼びます）。押すと、案内が返るか、ページが開きます</td></tr>
+  <tr><td>自動の返事</td><td>「営業時間」「料金」など、決めた言葉が届くと自動で返ります。決めた言葉と違う言い方には返りません。そのときはお店で返事をしてください</td></tr>
+  <tr class="only-keiro"><td>順番に届く案内</td><td>友だち追加のあと、決めた日にちに順番に届きます（ステップ配信と呼びます）</td></tr>
+  <tr class="only-keiro"><td>初めての方・利用中の方の分かれ道</td><td>友だち追加のあとにボタンで選んでいただき、それぞれに合う案内を送ります</td></tr>
+  <tr class="only-keiro"><td>誕生月のお祝い・前日のお知らせ</td><td>設定したお店だけ動いています</td></tr>
+</table></div>
+<figure class="phone-strip"><img src="{{img:line-guide/img/hajimete/c1_menu_open.jpg|760}}" alt="お客様のトーク画面の下に出るメニューの見本"><figcaption>「下のメニュー」は、お客様のトーク画面の下にこのように出ます（当社の別の公式LINEで撮った見本です。中身はお店ごとに違います）</figcaption></figure>
+<div class="only-keiro pair">
+  <figure><img src="{{img:keiro/public/manual-assets/shot_autoreply.png|760}}" alt="Keiroのキーワード自動応答の画面"><figcaption>Keiroの「キーワード自動応答」。左の言葉が届くと、右の文が返ります（内容は見本です）</figcaption></figure>
+  <figure><img src="{{img:keiro/public/manual-assets/shot_steps.png|760}}" alt="Keiroのステップ配信の画面"><figcaption>Keiroの「ステップ配信」。友だち追加のあとに順番に届く案内が入っています（内容は見本です）</figcaption></figure>
+</div>
+<div class="box tip"><b class="h">料金・営業時間・メニューが変わったら、当社に教えてください。</b>同じ文が、あいさつ・自動の返事・順番に届く案内のいくつかの場所に入っています。1か所だけ直すと、古い文が残ります。当社でまとめて直します。</div>
+</section>
+
+<section>
+<h2 id="sawaranai"><span class="no">11</span>さわらないでほしいところ</h2>
+<p>次のところは、変えると公式LINEが思ったように動かなくなります。変えたいときは、先に当社にご相談ください。</p>
+<figure><img src="{{img:line-guide/img/10_response.jpg|1000|0,100,1456,650}}" alt="LINEの管理画面の応答設定。チャット、あいさつメッセージ、Webhook、応答メッセージのスイッチ"><figcaption>LINEの管理画面の「設定」→「応答設定」。<span class="only-keiro">Keiroをつないだ公式LINEでは、「Webhook」がオン、「あいさつメッセージ」と「応答メッセージ」がオフになっています。</span>ここのスイッチは、当社が設定したままにしてください</figcaption></figure>
+<div class="tw"><table>
+  <tr><th>場所</th><th>変えるとどうなるか</th></tr>
+  <tr class="only-keiro"><td>応答設定の「Webhook」</td><td>オフにすると、Keiroにメッセージが届かなくなります。あいさつも自動の返事も止まります</td></tr>
+  <tr class="only-keiro"><td>応答設定の「あいさつメッセージ」「応答メッセージ」</td><td>オンにすると、LINEとKeiroの両方から返事が出て、お客様に同じような文が2回届きます</td></tr>
+  <tr class="only-line"><td>応答設定のスイッチ</td><td>チャットをオフにすると返信できなくなります。あいさつや応答メッセージをオフにすると、お客様に届かなくなります</td></tr>
+  <tr class="only-line"><td>応答メッセージの「Default」</td><td>消したり元に戻したりすると、「個別のお問い合わせは受け付けておりません」という文が返ることがあります</td></tr>
+  <tr><td>下のメニュー（リッチメニュー）</td><td>ボタンと自動の返事がつながっています。ボタンの言葉を変えると、返事が返らなくなります</td></tr>
+  <tr><td>設定の「Messaging API」</td><td>当社のしくみとつながる所です。ほかのツールにつなぎ替えると、今の設定は止まります</td></tr>
+  <tr><td>メンバーの「管理者」</td><td>当社が入っている間は、当社を外さないでください。外すと、当社で直せなくなります</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2 id="kaeru"><span class="no">12</span>お店の情報・スタッフを変える</h2>
+<h3>住所・電話番号・営業時間を変える</h3>
+<p>パソコンの管理画面（<a href="https://manager.line.biz/" target="_blank" rel="noopener">manager.line.biz</a>）の「ビジネスプロフィール」で変えられます。右下の「公開」を押すまで、お客様には見えません。</p>
+<figure><img src="{{img:line-guide/img/41_profile_1h.jpg|874}}" alt="ビジネスプロフィールの画面"><figcaption>「ビジネスプロフィール」の画面。プロフィールの画像とひとことは、公開すると1時間は変えられません</figcaption></figure>
+<p>営業時間や料金を変えたときは、自動の返事にも同じ内容が入っています。<b>当社にも教えてください</b>（<a href="#jidou">10章</a>）。</p>
+
+<h3 id="staff">返信するスタッフを増やす</h3>
+<p><a href="#shotai">5章</a>と同じ「権限」→「メンバーを追加」から招待します。権限は次の中から選びます。</p>
+<div class="tw"><table class="kv">
+  <tr><td>管理者</td><td>すべての操作ができます。メンバーの追加や、お支払いの設定もできます。お店の責任者の方向けです</td></tr>
+  <tr><td>運用担当者</td><td>返信・配信・設定の変更ができます。お支払いとメンバーの管理はできません</td></tr>
+  <tr><td>運用担当者（配信権限なし）</td><td>返信はできますが、お知らせの配信はできません。返信だけをお願いするスタッフの方に向いています</td></tr>
+</table></div>
+<figure><img src="{{img:line-guide/img/73_add_member.jpg|900|0,100,1456,840}}" alt="パソコンのメンバーを追加の画面"><figcaption>パソコンの「権限管理」→「メンバーを追加」。権限の種類を選んで「URLを発行」を押し、出てきたURLをスタッフの方に送ります</figcaption></figure>
+<p>やめたスタッフの方は、同じ画面から外してください。<span class="only-keiro">Keiroにログインする方を増やしたいときは、当社にご連絡ください。</span></p>
+</section>
+
+<section>
+<h2 id="ryoukin"><span class="no">13</span>料金と、送れる数</h2>
+<p>お支払い先は2つに分かれています。</p>
+
+<h3>当社へのお支払い</h3>
+<div class="tw"><table>
+  <tr><th>項目</th><th class="num">金額（税込）</th><th>いつ</th></tr>
+  <tr><td>公式LINEの構築</td><td class="num">16,500円</td><td>お申し込みのとき、1回だけ</td></tr>
+  <tr class="only-keiro"><td>Keiro プロプラン</td><td class="num">月 9,800円</td><td>無料の期間が終わった翌日から、毎月。1店舗あたりの料金です</td></tr>
+  <tr class="only-keiro"><td>納品のあとの修正</td><td class="num">月1回まで無料</td><td>Keiroをご利用の間。同じ月の2回目からは、1回のご依頼につき最低3,300円です（<a href="#irai">14章</a>）</td></tr>
+</table></div>
+<div class="only-keiro">
+<ul>
+  <li><b>無料の期間があります。</b>構築をお申し込みのお店は、通常30日間です。お店ごとの最終日は、納品のご案内に書いています。Keiroの画面の上にも「あと◯日」と出ます。</li>
+  <li><b>無料の期間が終わると、月額が自動で始まります。</b>無料の期間のうちにやめる連絡をいただければ、料金はかかりません。</li>
+  <li><b>やめる・プランを変えるときは、</b>当社とのLINEでご連絡いただくか、Keiroの画面から行えます。月の途中でやめても、その月の分は日割りでは戻りません。</li>
+  <li><b>お支払い方法の登録は、Keiroのログインと同じメールアドレスで行ってください。</b></li>
+</ul>
+</div>
+<p class="only-line small">構築のあとの修正の料金は、ご契約の内容によって変わります。ご依頼の前に、当社から金額をお伝えします。</p>
+
+<h3 id="tsuusuu">LINEヤフー社へのお支払い（送れる数で決まります）</h3>
+<p>LINE公式アカウントは、1か月に送れるメッセージの数でプランが分かれます。最初は無料のプランです。</p>
+<div class="tw"><table>
+  <tr><th>プラン</th><th class="num">月額（税別）</th><th class="num">月に送れる数</th><th>上限を超えたとき</th></tr>
+  <tr><td>コミュニケーションプラン</td><td class="num">0円</td><td class="num">200通</td><td>その月は送れなくなります</td></tr>
+  <tr><td>ライトプラン</td><td class="num">5,000円</td><td class="num">5,000通</td><td>その月は送れなくなります</td></tr>
+  <tr><td>スタンダードプラン</td><td class="num">15,000円</td><td class="num">30,000通</td><td>追加の料金を払うと送れます</td></tr>
+</table></div>
+<p class="small">2026年12月4日に、LINEヤフー社の<a href="https://www.lycbiz.com/jp/service/line-official-account/plan/" target="_blank" rel="noopener">料金プランのページ</a>で確かめた内容です。料金と決まりは、LINEヤフー社が変えることがあります。</p>
+
+<h3>数え方</h3>
+<p>「送った回数 × 送った人数」で数えます。友だち100人に1回送ると100通です。無料のプランで友だちが100人なら、全員に送れるのは月2回までです。</p>
+<div class="tw"><table>
+  <tr><th>数えるもの</th><th>数えないもの</th></tr>
+  <tr><td>
+    <ul>
+      <li>友だちに送るお知らせ（全員あて、選んだ方あて）</li>
+      <li>友だち追加のあとに順番に届く案内</li>
+      <li class="only-keiro">前日のお知らせ、誕生月のお祝い</li>
+      <li class="only-keiro">Keiroの受信箱から送った返事</li>
+    </ul></td><td>
+    <ul>
+      <li>友だち追加の直後のあいさつ</li>
+      <li>ボタンや言葉に自動で返る返事</li>
+      <li>「LINE公式アカウント」アプリのチャットで送った返事</li>
+    </ul></td></tr>
+</table></div>
+<p>今月送った数は、「LINE公式アカウント」アプリのホームの「無料メッセージ」で見られます（<a href="#saisho">6章</a>の画面）。友だちが増えて上限に近づいたら、有料のプランへの切り替えを当社からご案内します。<span class="only-keiro">切り替えの手順は <a href="https://keiro.s-toru.com/line-plan" target="_blank" rel="noopener">LINEのプランを変える手順</a> にあります。</span></p>
+</section>
+
+<section>
+<h2 id="irai"><span class="no">14</span>直したいとき・困ったとき</h2>
+<p><b>当社とのLINEに、画面の写真（スクリーンショット）を添えて送ってください。</b>画面を見ながらお答えできるので、いちばん早く解決します。お電話でのご案内は行っていません。文字と画像のほうが記録が残り、行き違いが起きにくいためです。</p>
+
+<h3>直してほしいときの書き方</h3>
+<p>次の形で、箇条書きで送っていただければ十分です。</p>
+<pre class="copy">修正のお願いです。
+
+1. どこを：下のメニューの「ご予約」を押したときの文
+   どう変える：「キャンセルは前日までにご連絡ください」を足す
+
+2. どこを：
+   どう変える：</pre>
+<p>「どこを」が分からないときは、その画面の写真を送ってください。</p>
+<div class="box warn only-keiro"><b class="h">1か月分は、まとめて1回で送ってください。</b>Keiroをご利用の間、修正は月1回まで無料です。同じ月に2回目のご依頼をいただくと、1回につき最低3,300円（税込）がかかります。思いついた順に送らず、メモにためておいて、月末か月初にまとめて送るのがおすすめです。2回目になるときは、作業の前に当社からお伝えします。</div>
+
+<h3>画面の写真の撮り方</h3>
+<ul>
+  <li><b>iPhone（ホームボタンなし）：</b>右の横のボタンと、左の音量を上げるボタンを同時に押す</li>
+  <li><b>iPhone（ホームボタンあり）：</b>ホームボタンと、右の横のボタンを同時に押す</li>
+  <li><b>Android：</b>電源ボタンと、音量を下げるボタンを同時に押す</li>
+</ul>
+</section>
+
+<section>
+<h2 id="faq"><span class="no">15</span>よくあるご質問</h2>
+
+<h3>お客様とのやり取り</h3>
+<details id="faq-keyboard"><summary>お客様が「文字を打つ所が無い」と言っています</summary><div>
+<p>下のメニューが開いていると、文字を打つ欄がかくれます。お客様のトーク画面の左下にあるキーボードのマークを押すと、メニューが閉じて、文字を打つ欄が出ます。お客様には、次の文を送ってください。</p>
+<pre class="copy">画面の左下にあるキーボードのマークを押すと、文字を打つ所が出てきます。</pre>
+<div class="pair">
+  <figure class="phone-strip"><img src="{{img:line-guide/img/hajimete/c1_menu_open.jpg|760}}" alt="お客様のトーク画面の下。メニューが開いていて、左下のキーボードのマークに赤い枠"><figcaption>1　メニューが開いているとき。左下の赤い枠が、キーボードのマークです</figcaption></figure>
+  <figure class="phone-strip"><img src="{{img:line-guide/img/hajimete/c2_menu_closed.jpg|760}}" alt="キーボードのマークを押したあと。メッセージを入力の欄に赤い枠"><figcaption>2　押したあと。赤い枠の欄に文字を打てます。左の三本線のマークを押すと、メニューに戻ります</figcaption></figure>
+</div>
+<p class="small">当社の別の公式LINEで撮った見本です。メニューの中身は、お店ごとに違います。</p>
+</div></details>
+<details id="faq-2kai"><summary>同じ文がお客様に2回届きます</summary><div>
+<p class="only-keiro">LINEの管理画面の「応答設定」で、「あいさつメッセージ」か「応答メッセージ」がオンになっていると起こります。<a href="#sawaranai">11章</a>の画面と同じになっているか見てください。どちらかがオンになっていたら、そのままにして、画面の写真を当社に送ってください。当社で確かめて直します。</p>
+<p class="only-line">自動の返事に、同じ言葉が2つ登録されていると起こります。画面の写真を当社に送ってください。</p>
+</div></details>
+<details><summary>お客様に、こちらから先に個別のメッセージを送れますか</summary><div>
+<p>お客様から一度メッセージが届いたトークにだけ、個別に返事ができます。まだ一度もメッセージをくれていない方には、個別には送れません。全員に知らせたいときは、<a href="#haishin">8章</a>のお知らせを使います。</p>
+</div></details>
+<details><summary>お客様の電話番号や本名は見えますか</summary><div>
+<p>見えるのは、お客様がLINEで使っているお名前とアイコンだけです。電話番号や本名は見えません。ご予約で必要なときは、トークで聞いてください。</p>
+</div></details>
+<details><summary>だれにブロックされたか分かりますか</summary><div>
+<p>だれがブロックしたかは分かりません。人数だけ分かります。<span class="only-keiro">Keiroのホームに、宣伝ごとのブロックの数が出ます。</span><span class="only-line">管理画面の「分析」で見られます。</span></p>
+</div></details>
+<details><summary>自動の返事が返らない言葉があります</summary><div>
+<p>自動の返事は、決めた言葉が届いたときだけ返ります。その言葉と、返してほしい内容を当社に送ってください。足します。</p>
+</div></details>
+<details><summary>夜中や休みの日に届いたメッセージはどうなりますか</summary><div>
+<p>自動の返事は、いつでも返ります。お客様がご自分で打った質問は、次に開いたときに返事をしてください。「営業時間の中で、順番にお返事します」という案内を、自動の返事に入れておくこともできます。</p>
+</div></details>
+
+<h3>お知らせ・友だち</h3>
+<details><summary>送ったお知らせを取り消せますか</summary><div>
+<p>取り消せません。間違えて送ったときは、訂正のお知らせをもう1回送ります。訂正の分も、送れる数に数えられます。</p>
+</div></details>
+<details><summary>今月の上限まで送ってしまいました</summary><div>
+<p>無料のプランでは、次の月の1日まで、友だちへのお知らせは送れません。あいさつと自動の返事は、そのまま動きます。急ぎで送りたいときは、有料のプランに切り替えると送れます（<a href="#tsuusuu">13章</a>）。</p>
+</div></details>
+<details><summary>お知らせは、何時に送るのがよいですか</summary><div>
+<p>朝7時台か、夜20時台が読まれやすいです。飲食店や物販のお店は、昼前の11時ごろか、夕方17時ごろが向いています。しばらく試して、反応のよい時間に決めてください。</p>
+</div></details>
+<details><summary>すでに友だちの方に、新しいメニューやあいさつは届きますか</summary><div>
+<p>下のメニューは、全員の画面で新しいものに変わります。あいさつと、友だち追加のあとの案内は、これから友だち追加した方にだけ届きます。</p>
+</div></details>
+<details class="only-keiro"><summary>新しいチラシを作ります。QRコードは前のものを使ってよいですか</summary><div>
+<p>新しい入口を作るので、当社にご連絡ください。前のものを使うと、新しいチラシの効き目が数えられません。</p>
+</div></details>
+<details class="only-keiro"><summary>友だち追加の数と、宣伝ごとの数の合計が合いません</summary><div>
+<p>入口が分からなかった方は「不明」に入ります。また、宣伝のリンクが押された数には、人ではなく機械が自動で開いた分もまじります。人数を見るときは、「友だち追加」の数を見てください。</p>
+</div></details>
+
+<h3>クーポン・設定</h3>
+<details id="faq-coupon"><summary>クーポンの中身や期限を変えたい</summary><div>
+<p>LINEのクーポンは、保存したあとは編集も削除もできません。変えるときは、新しいクーポンを作り直し、案内の文やリンクを入れ替えます。入れ替える所がいくつもあるので、当社にご連絡ください。</p>
+<p>ショップカード（来店ポイントのカード）も、公開を止めると元に戻せません。作る前・変える前に、当社にご相談ください。</p>
+</div></details>
+<details><summary>パソコンとスマートフォンの両方で使えますか</summary><div>
+<p>使えます。返信する方が何人かいるときは、だれが返すかを決めておくと、2重に返すことがなくなります。</p>
+</div></details>
+<details><summary>スマートフォンを買い替えました</summary><div>
+<p>ふだんのLINEを新しいスマートフォンに引き継いだあと、「LINE公式アカウント」アプリを入れ直して、同じLINEでログインしてください。お店のアカウントがそのまま出ます。通知をオンにし直すのを忘れないでください。</p>
+</div></details>
+<details class="only-keiro"><summary>Keiroのパスワードを忘れました</summary><div>
+<p>ログイン画面の「パスワードを忘れた場合」を押すと、登録したメールアドレスに、設定し直すための案内が届きます。</p>
+</div></details>
+<details><summary>アカウントの名前や、@から始まるIDを変えたい</summary><div>
+<p>名前は管理画面の「設定」→「アカウント設定」で変えられます。IDを好きな文字にするのは、LINEの有料の追加サービスです。どちらも、変える前に当社にご相談ください。</p>
+</div></details>
+
+<h3>料金・契約</h3>
+<details id="faq-yameru" class="only-keiro"><summary>Keiroをやめたい・プランを変えたい</summary><div>
+<p>当社とのLINEでご連絡いただくか、Keiroの画面から行えます。無料の期間のうちなら、料金はかかりません。</p>
+<p>Keiroをやめると、Keiroが動かしているあいさつ・自動の返事・順番に届く案内・下のメニュー・入口ごとの数え方は止まります。公式LINEと友だちは、そのままお店に残ります。やめるときの進め方は、当社からご案内します。</p>
+</div></details>
+<details class="only-line" id="faq-yameru-line"><summary>当社との契約をやめたい</summary><div>
+<p>当社とのLINEでご連絡ください。公式LINEと友だちは、そのままお店に残ります。当社を管理者から外す手順をご案内します。</p>
+</div></details>
+<details><summary>LINEから請求が来ました</summary><div>
+<p>LINEの有料のプランに切り替えている場合の料金です。当社の料金とは別で、LINEヤフー社へのお支払いです。プランは、管理画面の「設定」→「利用と請求」で見られます。身に覚えがないときは、その画面の写真を当社に送ってください。</p>
+</div></details>
+<details><summary>当社が入れなくなったら、公式LINEは止まりますか</summary><div>
+<p>止まりません。公式LINEはお店のものです。管理者にお店の方が入っていれば、そのまま使えます。</p>
+</div></details>
+</section>
+
+<section>
+<h2 id="kotoba"><span class="no">16</span>言葉の説明</h2>
+<div class="tw"><table class="kv">
+  <tr><td>公式LINE</td><td>お店や会社が使うLINEのことです。正しい名前は「LINE公式アカウント」です</td></tr>
+  <tr class="only-keiro"><td>Keiro（ケイロ）</td><td>公式LINEにつないで使う、当社の管理画面です。自動のご案内と、入口ごとの人数の数え方を受け持ちます</td></tr>
+  <tr><td>管理画面</td><td>公式LINEの設定をする画面です。スマートフォンでは「LINE公式アカウント」アプリ、パソコンでは manager.line.biz です</td></tr>
+  <tr><td>友だち</td><td>お店の公式LINEを追加してくれたお客様のことです</td></tr>
+  <tr><td>あいさつ</td><td>友だち追加の直後に、自動で届く最初のメッセージです</td></tr>
+  <tr><td>リッチメニュー</td><td>トーク画面の下に出る、大きなボタンのメニューです</td></tr>
+  <tr><td>ステップ配信</td><td>友だち追加のあと、決めた日にちに順番に届く案内です</td></tr>
+  <tr><td>通数</td><td>1か月に送ったメッセージの数です。1人に1回届くと1通です</td></tr>
+  <tr class="only-keiro"><td>計測リンク</td><td>宣伝ごとに作る、友だち追加の入口です。QRコードにもなります</td></tr>
+  <tr class="only-keiro"><td>受信箱</td><td>お客様から届いたメッセージを見て、返事をするKeiroの画面です</td></tr>
+  <tr><td>Webhook</td><td>公式LINEと、外のしくみをつなぐスイッチです。さわらないでください</td></tr>
+  <tr><td>管理者</td><td>公式LINEのすべての操作ができる人です</td></tr>
+</table></div>
+<p class="small">LINE公式アカウントの画面は、LINEヤフー社が変えることがあります。このページは、画面の変更に合わせて直します。<span class="only-keiro">Keiroの画面ごとのくわしい使い方は <a href="https://keiro.s-toru.com/manual" target="_blank" rel="noopener">Keiro かんたんガイド</a> にあります。</span></p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.mode button');
+  function set(mode) {
+    root.setAttribute('data-mode', mode);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'); });
+    try { localStorage.setItem('setsumei-mode', mode); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('setsumei-mode'); } catch (e) {}
+  set(saved === 'line' ? 'line' : 'keiro');
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.mode); }); });
+  // 目次や早見表から飛んだ先が折りたたみなら開く
+  function openTarget() {
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+})();
+</script>
