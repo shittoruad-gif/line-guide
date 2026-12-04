@@ -12,7 +12,12 @@ CODE = os.path.dirname(ROOT)            # CODE/
 
 
 def data_uri(path, width, crop=None):
-    p = path if os.path.isabs(path) else os.path.join(CODE, path)
+    if path.startswith("line-guide/"):
+        p = os.path.join(ROOT, path[len("line-guide/"):])
+        if not os.path.exists(p):  # まだコミットされていない画像は、元の作業フォルダを見る
+            p = os.path.join(CODE, path)
+    else:
+        p = path if os.path.isabs(path) else os.path.join(CODE, path)
     im = Image.open(p).convert("RGB")
     if crop:
         im = im.crop(tuple(crop))
