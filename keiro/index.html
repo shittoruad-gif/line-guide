@@ -14,6 +14,12 @@
 .back { font-size:.9rem; }
 .btn { display:inline-block; background: var(--accent); color: var(--on-accent); font-weight:700; text-decoration:none; padding:8px 18px; border-radius:6px; margin:4px 0; }
 @media print { body { background:#fff; } figure, table { break-inside: avoid; } }
+.quick { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:6px; }
+.quick a { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel); text-decoration:none; color:inherit; }
+.quick .go { flex:none; font-size:.8rem; font-weight:700; color:var(--accent); }
+.phone { max-width:360px; margin-left:auto; margin-right:auto; }
+figcaption { font-size:.85rem; margin-top:6px; }
+@media (min-width:720px){ .quick { grid-template-columns:1fr 1fr; } .phones { display:grid; grid-template-columns:1fr 1fr; gap:16px; } }
 </style>
 </head>
 <body>
@@ -24,11 +30,21 @@
 <div class="cover">
 <div class="small">株式会社しっとる</div>
 <h1>Keiro（ケイロ）ご利用ガイド</h1>
-<div class="sub">Keiroをご契約いただいたお客様向け　最終更新 2026年11月16日</div>
+<div class="sub">Keiroをご契約いただいたお客様向け　最終更新 2026年12月4日</div>
 </div>
 
 <p>Keiroは、公式LINEに足して使う当社の管理画面です。公式LINEだけでは分からない「どの宣伝から友だちが来たか」が分かり、お客様に合わせた配信や自動のご案内ができます。</p>
 <p>このページでは、公式LINEだけの場合と比べて<b>何が変わるか</b>と、<b>ふだんの使い方</b>をまとめました。くわしい画面の使い方は、最後にご案内する「Keiro かんたんガイド」をご覧ください。</p>
+
+<h2 id="k0" style="margin-top:22px">知りたいことから探す</h2>
+<ul class="quick">
+<li><a href="#k5"><span>画面のどこを押せばよいか分からない</span><span class="go">5章へ</span></a></li>
+<li><a href="#k5-2"><span>お客様に返事をしたい</span><span class="go">5章へ</span></a></li>
+<li><a href="#k5-3"><span>お知らせを送りたい</span><span class="go">5章へ</span></a></li>
+<li><a href="#k6"><span>新しいチラシ用のQRコードがほしい</span><span class="go">6章へ</span></a></li>
+<li><a href="#k9"><span>月に何通まで送れるのか</span><span class="go">9章へ</span></a></li>
+<li><a href="#k10"><span>分からないことを聞きたい</span><span class="go">10章へ</span></a></li>
+</ul>
 
 <nav class="toc"><ol>
 <li><a href="#k1">Keiroでできること</a></li>
@@ -57,7 +73,7 @@
 <p>Keiroをお使いの場合、<a href="../">公式LINE ご利用ガイド</a>の一部が次のように変わります。</p>
 <table>
 <tr><th>やること</th><th>公式LINEだけの場合</th><th>Keiroをお使いの場合</th></tr>
-<tr><td>お客様への返信</td><td>LINE公式アカウントのアプリの「チャット」</td><td><b>Keiroの「受信箱」</b>から返信します</td></tr>
+<tr><td>お客様への返信</td><td>LINE公式アカウントのアプリの「チャット」</td><td>同じく、アプリの「チャット」で返信します。パソコンで返したいときは、Keiroの「受信箱」からも返信できます（5章）</td></tr>
 <tr><td>お知らせの配信</td><td>LINEの管理画面の「メッセージ配信」</td><td><b>Keiroの「一斉配信」</b>から送ります。選んだ方だけにも送れます</td></tr>
 <tr><td>友だち追加のあいさつ</td><td>LINEの「あいさつメッセージ」</td><td><b>Keiroが送ります</b>。LINE側のあいさつメッセージはオフのままにします（オンにすると2回届きます）</td></tr>
 <tr><td>自動の返事・メニュー</td><td>LINEの管理画面で設定</td><td>Keiroで設定します（最初は当社が設定します）</td></tr>
@@ -85,25 +101,55 @@
 <p>パスワードを忘れたときは、ログイン画面の「パスワードを忘れた場合」から、登録したメールに届く案内で設定し直せます。</p>
 
 <h2 id="k5">5. ふだん使うのは3つだけ</h2>
-<h3>① ホーム（成績表）を見る</h3>
-<p>ログインして最初に出る画面です。今月のクリック数（宣伝のリンクが押された数）、友だち追加数、どの宣伝から来たかが分かった割合が出ます。毎朝ながめるだけで、昨日何人増えたか、どの宣伝が効いているかが分かります。</p>
-<h3>② 受信箱でお客様に返事をする</h3>
+<h3>画面の見方</h3>
+<p>スマートフォンでは、画面のいちばん下にメニューが並びます。やりたいことに合うものを押すと、その画面に変わります。</p>
+<figure class="phone"><img src="../img/keiro/k1_menu.jpg" alt="Keiroのホーム。上の設定・困ったとき・メニューと、いちばん下の5つのメニューに赤い枠"><figcaption>Keiroを開いた画面（お店の名前と数字は見本です）。赤い枠が、メニューです</figcaption></figure>
+<table class="kv">
+<tr><td>ホーム</td><td>友だちの数や、どの宣伝から来たかを見ます。「いまやること」に、次にやることが1つ出ます</td></tr>
+<tr><td>お客様対応</td><td>届いたメッセージと、友だちの一覧です</td></tr>
+<tr><td>送る</td><td>お知らせを送ります。友だち追加のあとに自動で届く案内もここです</td></tr>
+<tr><td>自動で返す</td><td>決めた言葉への自動の返事と、トーク画面の下に出るメニューです</td></tr>
+<tr><td>集客</td><td>宣伝ごとの入口（リンクとQRコード）です</td></tr>
+<tr><td>設定・困ったとき（上）</td><td>設定の変更と、分からないことの質問です。「メニュー」には、使い方ツアーとログアウトがあります</td></tr>
+</table>
+<p>どこにあるか分からないときは、ホームの「やりたいことを書いてください」に、「お休みを知らせたい」のように書いて「探す」を押してください。その画面へ進めます。</p>
+<p class="small">パソコンでは、同じメニューが画面の上に横に並びます。</p>
+<figure><img src="../img/keiro/p1_menu.jpg" alt="パソコンで開いたKeiroの上の部分。メニューが横に並ぶ"><figcaption>パソコンで開いたとき</figcaption></figure>
+
+<h3 id="k5-1">① ホームで数字を見る</h3>
+<p>ログインして最初に出る画面です。次の4つの数字が出ます。毎朝ながめるだけで、何人増えたか、どの宣伝が効いているかが分かります。</p>
+<figure class="phone"><img src="../img/keiro/k2_numbers.jpg" alt="Keiroのホームの数字。リンクが押された数、友だちが増えた数、どこから来たか分かった割合、広告へ知らせた数"><figcaption>ホームの数字（数字は見本です）。「数字の見方」を押すと、説明が開きます</figcaption></figure>
+<table class="kv">
+<tr><td>リンクが押された数</td><td>宣伝に貼ったリンクやQRコードが開かれた回数です</td></tr>
+<tr><td>友だちが増えた数</td><td>友だち追加してくれた人数です</td></tr>
+<tr><td>どこから来たか分かった割合</td><td>友だち追加した方のうち、どの宣伝から来たかが分かった方の割合です</td></tr>
+<tr><td>広告へ知らせた数</td><td>広告に「友だちが増えた」と自動で伝えた件数です。広告を使っていないお店は0のままで大丈夫です</td></tr>
+</table>
+
+<h3 id="k5-2">② お客様に返事をする</h3>
+<p>ふだんの返事は、スマートフォンの「LINE公式アカウント」アプリの「チャット」で行います（<a href="../setsumei/#henshin">公式LINE・Keiro 説明書の7章</a>）。通知が届き、月の送れる数にも数えられません。</p>
+<p>パソコンで返したいときは、Keiroの「受信箱」からも返事ができます。</p>
 <ol>
-<li>左のメニューから「受信箱」を開く（未読があると数字が付きます）</li>
-<li>返事したいお客様を選ぶ</li>
+<li>メニューの「お客様対応」を押す</li>
+<li>「受信箱」で、返事したいお客様を選ぶ（まだ読んでいないメッセージがあると、数字が付きます）</li>
 <li>下の欄に文を書いて送る。お客様のLINEにそのまま届きます</li>
 </ol>
-<p>Keiroの受信箱から送った返事は、1通ごとにLINEの通数（月の上限）に数えられます。スマートフォンの「LINE公式アカウント」アプリのチャットで送った返事は、数えられません。ふだんの返事はアプリのチャット、パソコンで返したいときは受信箱、と使い分けてください。</p>
-<h3>③ 一斉配信でお知らせを送る</h3>
+<figure class="phone"><img src="../img/keiro/k5_inbox.jpg" alt="Keiroのお客様対応の画面。受信箱"><figcaption>「お客様対応」の画面。届いたメッセージは「受信箱」に並びます（見本のため、まだメッセージがありません）</figcaption></figure>
+<div class="box warn">Keiroの受信箱から送った返事は、1通ごとにLINEの通数（月の上限）に数えられます。「LINE公式アカウント」アプリのチャットで送った返事は、数えられません。</div>
+
+<h3 id="k5-3">③ お知らせを送る</h3>
 <ol>
-<li>「一斉配信」→「新規作成」で、送る相手を選ぶ（全員、または目印を付けた方だけ）</li>
-<li>文を書く。文の中に <code>{name}</code> と書くと、届くときにお客様のお名前に変わります</li>
-<li>「日時を予約」か「今すぐ送信」を選んで送る</li>
+<li>メニューの「送る」を押し、「一斉配信」のところまで下へ進む</li>
+<li>「本文」に文を書く。文の中に <code>{name}</code> と半角で書くと、届くときにお客様のお名前に変わります（使わなくても送れます）</li>
+<li>「対象」で送る相手を選ぶ。ふつうは「全員」のままで大丈夫です</li>
+<li>日時を入れて予約するか、すぐに送る</li>
 </ol>
+<figure class="phone"><img src="../img/keiro/k3_broadcast.jpg" alt="Keiroの送るの画面。一斉配信の本文と対象の欄"><figcaption>「送る」の画面の「一斉配信」。「本文」に文を書き、「対象」で相手を選びます</figcaption></figure>
 <div class="box stop"><b class="h">送ったお知らせは取り消せません。</b>送る前に、相手・日時・文・リンクを確かめてください。迷ったら、まず自分だけに試しに送って見え方を確かめるか、当社に「見てほしい」とご連絡ください。</div>
 
 <h2 id="k6">6. 宣伝ごとの入口（計測リンク）</h2>
 <p>Keiroのいちばんの役目は、「どの宣伝から友だちが来たか」を数えることです。そのため、宣伝ごとに<b>専用の入口</b>（リンクやQRコード）を使います。</p>
+<figure class="phone"><img src="../img/keiro/k4_links.jpg" alt="Keiroの集客の画面。計測リンクの一覧"><figcaption>メニューの「集客」にある「計測リンク」。宣伝ごとに1行あります（名前は見本です）</figcaption></figure>
 <ul>
 <li>チラシにはチラシ用のQRコード、Instagramのプロフィールには Instagram用のリンク、のように使い分けてください。</li>
 <li>どこにでも同じ友だち追加URLを載せると、どの宣伝から来たか分からなくなります。</li>
@@ -145,6 +191,7 @@
 <ul>
 <li>分からない画面があるときは、スクリーンショットを当社とのLINEに送ってください。画面を見ながらご案内します。</li>
 <li>Keiroの画面の「困ったとき」からもお問い合わせいただけます。</li>
+<figure class="phone"><img src="../img/keiro/k6_help.jpg" alt="Keiroの困ったときの画面。質問を書く欄"><figcaption>画面の上の「困ったとき」。分からないことを書くと、答えが返ります。解決しないときは、そのまま当社へ問い合わせできます</figcaption></figure>
 </ul>
 
 <p class="back"><a href="../">← 公式LINE ご利用ガイドにもどる</a></p>
