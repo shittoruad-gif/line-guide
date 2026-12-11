@@ -144,6 +144,14 @@ ol.steps .h, h2, h3, .qa .q { text-wrap:pretty; }
 figure img[src*="j_side_"] { max-width:180px; }
 .nw { white-space:nowrap; }
 ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:12px 16px; margin:10px 0; line-height:1.8; }
+/* video:start */
+.video { margin:28px 0 8px; } .video .ttl { display:block; font-family:var(--f-display); font-weight:900; font-size:1.15rem; margin-bottom:8px; }
+.video .frame { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; }
+.video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video p { margin:8px 0 0; font-size:.95rem; color:var(--muted); }
+.video .back { display:none; margin-top:10px; font:inherit; font-weight:700; padding:10px 16px; border-radius:10px; border:2px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+.vlink { margin:-4px 0 16px; } .vlink a { display:inline-block; font-weight:700; color:var(--accent); text-decoration:none; border:2px solid var(--accent); border-radius:999px; padding:6px 14px; background:#fff; }
+/* video:end */
 </style>
 </head>
 <body>
@@ -179,9 +187,18 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 </ol>
 </nav>
 
+<!-- video:start -->
+<section class="video" id="video" aria-label="動画">
+<span class="ttl">動画で見る（約17分）</span>
+<div class="frame"><iframe id="vplayer" src="https://www.youtube-nocookie.com/embed/cTFVVDApei0?rel=0" title="公式LINE 自分で直す・使いこなす手引き（動画）" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<p>各章の「この章を動画で見る」を押すと、その場面から始まります。</p>
+<button type="button" class="back" id="vback">読んでいた章に戻る</button>
+</section>
+<!-- video:end -->
 <main>
 
 <h2 id="s1"><span class="no">1</span><span class="tx">はじめに（3つの<span class="nw">お約束）</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=0s" data-t="0" data-s="s1">▶ この章を動画で見る（0:00から）</a></p>
 
 <div class="box ok">
 <span class="ttl">全部を読まなくて大丈夫です</span>
@@ -204,6 +221,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 </div>
 
 <h2 id="s2"><span class="no">2</span><span class="tx">管理画面<span class="nw">の開き方</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=80s" data-t="80" data-s="s2">▶ この章を動画で見る（1:20から）</a></p>
 
 <p>文や画像を直すのは、<b>パソコン</b>がいちばん楽です。スマホでもできることは<a href="#s15">15章</a>にまとめました。</p>
 
@@ -217,6 +235,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 </ol>
 
 <h2 id="s3"><span class="no">3</span><span class="tx"><span class="nw">メッセージ</span>に返事をする</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=132s" data-t="132" data-s="s3">▶ この章を動画で見る（2:12から）</a></p>
 
 <ol class="steps">
 <li><span class="h">上の<span class="key">チャット</span>を<span class="nw">押します</span></span>
@@ -229,6 +248,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box warn"><span class="ttl">営業時間の外に届いたもの</span><p>営業時間の外は、お客様に自動で「明日お返事します」などの文が返っています。翌日のお昼までに、手でお返事してください。</p></div>
 
 <h2 id="s4"><span class="no">4</span><span class="tx">定型文を作<span class="nw">る・直す</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=171s" data-t="171" data-s="s4">▶ この章を動画で見る（2:51から）</a></p>
 <p>定型文は、よく使う返事を登録しておいて、<b>押すだけで入れられる文</b>です。お客様には自動では届きません。</p>
 
 <ol class="steps">
@@ -243,6 +263,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box"><span class="ttl">使うとき</span><p>お客様への返事の欄の近くにある、定型文のマーク（吹き出しに線）を押すと一覧が出ます。選ぶと欄に入るので、日にちなどを直してから送ります。</p></div>
 
 <h2 id="s5"><span class="no">5</span><span class="tx">自動の返事の<span class="nw">文を直す</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=223s" data-t="223" data-s="s5">▶ この章を動画で見る（3:43から）</a></p>
 <p>お客様が決まった言葉（たとえば「予約」）を送ったときや、メニューを押したときに返る文です。LINEの画面では<b>「応答メッセージ」</b>という名前です。</p>
 
 <div class="with-fig">
@@ -267,6 +288,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <p>お客様の言葉や、メニューを押したときに送られる言葉が、キーワードと<b>一文字も違わずに同じ</b>ときだけ返事が出ます。メニューを押したときの言葉（たとえば「ご予約」）を消すと、メニューを押しても返事が出なくなります。</p></div>
 
 <h2 id="s6"><span class="no">6</span><span class="tx">自動の返事の画像を入れ替える（<span class="nw">カレンダー</span>など）</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=299s" data-t="299" data-s="s6">▶ この章を動画で見る（4:59から）</a></p>
 <p>「営業日」などの言葉に、カレンダーの画像を返している場合の、<b>毎月の入れ替え</b>のしかたです。</p>
 
 <ol class="steps">
@@ -279,6 +301,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 </ol>
 
 <h2 id="s7"><span class="no">7</span><span class="tx">自動の返事を増やす<span class="nw">・止める</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=355s" data-t="355" data-s="s7">▶ この章を動画で見る（5:55から）</a></p>
 
 <h3>しばらく止めたいとき（お<span class="nw">すすめ）</span></h3>
 <p>応答メッセージの一覧で、右の<b>「利用」のスイッチ</b>を押して灰色にします。もう一度押すと、元に戻ります。消さずに止められるので安心です。</p>
@@ -296,6 +319,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box warn"><span class="ttl">同じ言葉を、2つの返事に入れないでください</span><p>どちらが返るか分からなくなります。足す前に、一覧の右上の検索の欄に言葉を入れて、もう使っていないか確かめます。</p></div>
 
 <h2 id="s8"><span class="no">8</span><span class="tx"><span class="nw">カード</span>の画像を入れ替える（毎月の告知）</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=426s" data-t="426" data-s="s8">▶ この章を動画で見る（7:06から）</a></p>
 <p>「次のワークショップ」などを、画像とボタンで見せる<b>カード</b>（LINEの画面では「カードタイプメッセージ」）の、毎月の画像の入れ替えです。カードを直すと、<b>そのあとに送る返事やお知らせ</b>から新しい画像になります（もう送ったトークは変わりません）。</p>
 
 <div class="with-fig">
@@ -314,6 +338,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box warn"><span class="ttl">ボタン（「予約する」など）の文は変えないでください</span><p>押したときに送られる言葉が、自動の返事のキーワードとつながっています。変えると返事が出なくなります。</p></div>
 
 <h2 id="s9"><span class="no">9</span><span class="tx">友だち追加のときのあいさ<span class="nw">つを直す</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=498s" data-t="498" data-s="s9">▶ この章を動画で見る（8:18から）</a></p>
 
 <div class="with-fig">
 <ol class="steps">
@@ -326,6 +351,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <figure><img src="../img/jibunde/j_greeting.jpg" alt="あいさつメッセージの画面。文の欄と、右上の変更を保存に赤い枠" width="1365" height="550" loading="lazy"></figure>
 
 <h2 id="s10"><span class="no">10</span><span class="tx">下の<span class="nw">メニュー</span>（<span class="nw">リッチメニュー</span>）を直す</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=530s" data-t="530" data-s="s10">▶ この章を動画で見る（8:50から）</a></p>
 <p>トーク画面の下に出る、大きなボタンの並びです。</p>
 
 <h3>押したときの動きや、行き先の<span class="nw">アドレス</span>を直す</h3>
@@ -347,6 +373,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <figure><img src="../img/jibunde/j_rich_period.jpg" alt="リッチメニューの表示期間の欄に赤い枠" width="765" height="620" loading="lazy"><figcaption>「表示期間」で、出す日と終わる日を決められます。同じ期間に2つのメニューは出せません。前のメニューの終わりを、次のメニューの始まりの前にします。</figcaption></figure>
 
 <h2 id="s11"><span class="no">11</span><span class="tx">友だち追加のあとに届く案内（<span class="nw">ステップ</span>配信）</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=606s" data-t="606" data-s="s11">▶ この章を動画で見る（10:06から）</a></p>
 <p>友だち追加の1日後・3日後……と、決まった日に自動で届く案内です。友だち一人ひとりに、追加した日から数えて届きます。</p>
 
 <div class="with-fig">
@@ -363,6 +390,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box"><span class="ttl">届く数について</span><p>ステップ配信も、<a href="#s12">12章</a>の「送れる数」に数えられます。</p></div>
 
 <h2 id="s12"><span class="no">12</span><span class="tx">お知らせを一<span class="nw">斉に送る</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=663s" data-t="663" data-s="s12">▶ この章を動画で見る（11:03から）</a></p>
 <p>友だち全員に、新しいワークショップやお休みのお知らせを送るときです。</p>
 
 <ol class="steps">
@@ -379,6 +407,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <p>1回のお知らせは、<b>友だちの人数ぶん</b>数えられます（友だち100人なら100通）。月に送れる数はプランで決まっていて、ホーム画面の上の方に「あと何通」が出ます。超えそうなときは、配信の前に当社にご相談ください。</p></div>
 
 <h2 id="s13"><span class="no">13</span><span class="tx">営業時間・お休み<span class="nw">を変える</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=731s" data-t="731" data-s="s13">▶ この章を動画で見る（12:11から）</a></p>
 <p>LINEの「応答時間」は、<b>手で返事をする時間</b>です。この時間の外は、自動の「お返事は営業時間内に」の文が返ります。お店の営業時間・定休日が変わったら、ここも変えます。</p>
 
 <ol class="steps">
@@ -391,6 +420,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box"><span class="ttl">臨時のお休み・年末年始</span><p>1日だけのお休みは、変えなくても大丈夫です。届いたメッセージには、次の営業日にお返事してください。長いお休みのときは、<a href="#s12">12章</a>のお知らせで友だちに伝えるか、お休みの日が入ったカレンダー画像に入れ替えます（<a href="#s6">6章</a>）。</p></div>
 
 <h2 id="s14"><span class="no">14</span><span class="tx">お店の情報（<span class="nw">プロフィール</span>）を変える</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=798s" data-t="798" data-s="s14">▶ この章を動画で見る（13:18から）</a></p>
 <p>住所・電話・営業時間・ホームページなど、LINEの「お店のページ」に出る情報です。</p>
 <ol class="steps">
 <li><span class="h">上の<span class="key">ビジネスプロフィール</span>を押し、<span class="key">プロフィール情報設定</span>を<span class="nw">押します</span></span>
@@ -402,6 +432,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <div class="box warn"><span class="ttl">ひとことの文（ステータスメッセージ）とプロフィール画像</span><p>変えると、<b>そのあと1時間は変えられません</b>。落ち着いて1回で入れます。</p></div>
 
 <h2 id="s15"><span class="no">15</span><span class="tx"><span class="nw">スマホ</span>でできること</span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=837s" data-t="837" data-s="s15">▶ この章を動画で見る（13:57から）</a></p>
 <p>スマホに<b>「LINE公式アカウント」</b>のアプリ（緑の四角に白い吹き出しのマーク）を入れると、次のことができます。</p>
 <ul class="cards">
 <li><b>メッセージに返事をする・定型文を使う</b><br>スマホ：できる（下の並びの吹き出しのマーク）<br>パソコン：できる</li>
@@ -414,6 +445,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <p class="small">アプリの画面は、LINEの更新で場所が変わることがあります。見つからないときは、パソコンで行ってください。</p>
 
 <h2 id="s16"><span class="no">16</span><span class="tx">困<span class="nw">ったとき</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=875s" data-t="875" data-s="s16">▶ この章を動画で見る（14:35から）</a></p>
 
 <div class="qa"><span class="q">自動の返事が出な<span class="nw">くなった</span></span>
 <p>①応答メッセージの一覧で、その返事のスイッチが緑か ②送った言葉がキーワードと一文字も違わないか（「予約」と「予約。」は別の言葉です） ③メニューのテキストやカードのボタンの言葉を変えていないか、を見てください。</p></div>
@@ -438,6 +470,7 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 <p>画面の写真（スクリーンショット）と、「何をしたら、どうなったか」を一言添えて、当社とのLINEに送ってください。パソコンの画面の写真は、Macは<span class="key">Shift</span>＋<span class="key">⌘</span>＋<span class="key">4</span>、Windowsは<span class="key">Windows</span>＋<span class="key">Shift</span>＋<span class="key">S</span>で撮れます。</p></div>
 
 <h2 id="s17"><span class="no">17</span><span class="tx">言<span class="nw">葉の説明</span></span></h2>
+<p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=962s" data-t="962" data-s="s17">▶ この章を動画で見る（16:02から）</a></p>
 <dl class="words">
 <dt>応答メッセージ</dt><dd>決まった言葉が届いたときに、自動で返る返事。</dd>
 <dt>キーワード</dt><dd>自動の返事が出るきっかけの言葉。一文字も違わずに同じときだけ反応します。</dd>
@@ -457,5 +490,21 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 
 </main>
 </div>
+<!-- vjs:start -->
+<script>
+(function () {
+  var p = document.getElementById('vplayer'), back = document.getElementById('vback'), from = null;
+  document.querySelectorAll('.vlink a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); from = a.dataset.s;
+      p.src = 'https://www.youtube-nocookie.com/embed/cTFVVDApei0?rel=0&start=' + a.dataset.t + '&autoplay=1';
+      back.style.display = 'inline-block';
+      document.getElementById('video').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  back.addEventListener('click', function () { if (from) document.getElementById(from).scrollIntoView(); });
+})();
+</script>
+<!-- vjs:end -->
 </body>
 </html>
