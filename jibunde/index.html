@@ -109,6 +109,8 @@ nav.toc li.must a { font-weight:700; }
   body { font-size:20px; padding-top:36px; }
   .page { max-width: 1280px; display:grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 48px; align-items:start; }
   .cover { grid-column: 1 / -1; }
+  nav.toc { grid-column: 1; grid-row: 2 / span 2; }
+  .page > .video, .page > main { grid-column: 2; }
   nav.toc { position:sticky; top:16px; margin:24px 0 0; max-height:calc(100vh - 32px); overflow:auto; font-size:.86em; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cols2 { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items:start; }
