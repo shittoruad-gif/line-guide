@@ -152,6 +152,8 @@ ul.cards { list-style:none; padding:0; margin:18px 0; } ul.cards li { background
 .video .back { display:none; margin-top:10px; font:inherit; font-weight:700; padding:10px 16px; border-radius:10px; border:2px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
 .vlink { margin:-4px 0 16px; } .vlink a { display:inline-block; font-weight:700; color:var(--accent); text-decoration:none; border:2px solid var(--accent); border-radius:999px; padding:6px 14px; background:#fff; }
 /* video:end */
+img.phone { max-width:260px; }
+.toc-first { font-weight:700; margin:6px 0 4px; }
 /* 料金の箱 */
 .ppro { background:#e8f5ee; border:2px solid #16a34a; border-radius:8px; padding:10px 12px; margin:10px 0 0; font-size:.95em; }
 
@@ -179,6 +181,7 @@ ul.plist .pp { font-weight:700; white-space:nowrap; }
 
 <nav class="toc" aria-label="目次">
 <span class="ttl">このページの中身</span>
+<p class="toc-first">★ <a href="#s0">最初に：当社に権限を付ける・外す</a></p>
 <ol>
 <li class="must"><a href="#s1">はじめに（3つのお約束）</a><span class="must-tag">必ず</span></li>
 <li><a href="#s2">管理画面の開き方</a></li>
@@ -209,6 +212,53 @@ ul.plist .pp { font-weight:700; white-space:nowrap; }
 </section>
 <!-- video:end -->
 <main>
+
+<h2 id="s0"><span class="no">★</span>最初に：当社に権限を付ける・外す</h2>
+<p>当社が公式LINEを作ったり直したりするには、お店の公式LINEに当社を<b>「管理者」として招待</b>していただく必要があります。作り終わったあとや、当社に頼むことがなくなったときは、いつでも<b>外せます</b>。外しても、公式LINEの中身（文・メニュー・友だち）はそのまま残ります。</p>
+
+<h3>権限を付ける（当社を招<span class="nw">待する）</span></h3>
+<p><b>スマホでする場合</b>（「LINE公式アカウント」のアプリ）</p>
+<ol class="steps">
+<li><span class="h"><span class="nw">アプリ</span>を開き、<span class="nw">ホーム</span>の<span class="key">設定</span>（歯車の<span class="nw">マーク</span>）を押します</span>
+<figure><img src="../img/kengen/k1_home.jpg" alt="アプリのホーム画面。設定のボタンに赤い枠" width="854" height="1817" loading="lazy" class="phone"></figure></li>
+<li><span class="h"><span class="key">権限</span>を<span class="nw">押します</span></span>
+<figure><img src="../img/kengen/k2_settings.jpg" alt="設定の一覧。権限に赤い枠" width="854" height="1817" loading="lazy" class="phone"></figure></li>
+<li><span class="h">右上の<span class="key">＋メンバーを追加</span>を<span class="nw">押します</span></span>
+<figure><img src="../img/kengen/k3_members.jpg" alt="権限管理の画面。メンバーを追加に赤い枠" width="854" height="1817" loading="lazy" class="phone"></figure></li>
+<li><span class="h">いちばん上の欄で<b>「管理者」</b>を選び、<span class="key">URLを発行</span>を<span class="nw">押します</span></span>
+<figure><img src="../img/kengen/k4_add.jpg" alt="メンバーを追加の画面。権限の欄とURLを発行に赤い枠" width="854" height="1817" loading="lazy" class="phone"></figure></li>
+<li><span class="h"><span class="key">URLをコピー</span>を押し、当社との<span class="nw">LINE</span>に貼り付けて送ります</span><p>当社がそのURLを開くと、メンバーの一覧に当社の名前が出ます。これで終わりです。</p></li>
+</ol>
+
+<p><b>パソコンでする場合</b></p>
+<ol class="steps">
+<li><span class="h">管理画面を開き、右上の<span class="key">設定</span>を<span class="nw">押します</span></span><p>管理画面の開き方は<a href="#s2">2章</a>です。</p></li>
+<li><span class="h">左の<span class="key">権限管理</span>を押し、右の<span class="key">メンバーを追加</span>を<span class="nw">押します</span></span>
+<figure><img src="../img/72_members.jpg" alt="パソコンの権限管理の画面。メンバーを追加に赤い枠" width="1456" height="840" loading="lazy"></figure></li>
+<li><span class="h">権限の種類を<b>「管理者」に変えてから</b>、<span class="key">URLを発行</span>を<span class="nw">押します</span></span>
+<figure><img src="../img/73_add_member.jpg" alt="メンバーを追加の画面。権限の種類の欄に赤い枠" width="1456" height="840" loading="lazy"><figcaption>最初は「運用担当者」になっています。当社を招待するときは「管理者」にしてください。</figcaption></figure></li>
+<li><span class="h">出てきた<span class="nw">URL</span>を<span class="nw">コピー</span>して、当社との<span class="nw">LINE</span>に送ります</span></li>
+</ol>
+
+<div class="box warn"><span class="ttl">ご注意</span>
+<ul class="plain">
+<li>招待のURLは、<b>作ってから24時間</b>で使えなくなります。その日のうちに送ってください。使えなくなったら、もう一度はじめから作れば大丈夫です。</li>
+<li>URLは、開いた人なら誰でも参加できます。<b>送り先を間違えない</b>ようにしてください。</li>
+<li>「権限」や「メンバーを追加」が出ないときは、お使いのLINEが管理者になっていません。公式LINEを作った方（オーナーの方）に、この手順で招待してもらってください。</li>
+</ul></div>
+
+<h3>権限を外す（当社を<span class="nw">メンバー</span>から外す）</h3>
+<p>作り終わって、当社に頼むことがなくなったときの手順です。<b>やめたスタッフの方を外すとき</b>も同じです。</p>
+<ol class="steps">
+<li><span class="h">上の「付ける」の手順と同じように、<span class="nw">メンバー</span>の一覧を開きます</span><p>スマホは<span class="key">設定</span>→<span class="key">権限</span>、パソコンは<span class="key">設定</span>→<span class="key">権限管理</span>です。</p></li>
+<li><span class="h">一覧の中から、当社（株式会社しっとる）の名前を<span class="nw">押します</span></span><p>パソコンでは、名前の行の右にある<span class="key">削除</span>を押します。</p></li>
+<li><span class="h"><span class="key">削除</span>（または<span class="key">メンバーから削除</span>）を押し、確認の画面で<span class="key">OK</span>を<span class="nw">押します</span></span><p>一覧から当社の名前が消えれば終わりです。</p></li>
+</ol>
+<div class="box"><span class="ttl">外す前に</span>
+<ul class="plain">
+<li>外したあとに当社が直すことになったら、もう一度「付ける」の手順で招待してください。</li>
+<li>お店の方の管理者が<b>1人もいなくならないように</b>してください。お店の方ご自身のLINEが「管理者」で残っていることを確かめてから外します。</li>
+</ul></div>
 
 <h2 id="s1"><span class="no">1</span><span class="tx">はじめに（3つの<span class="nw">お約束）</span></span></h2>
 <p class="vlink"><a href="https://www.youtube.com/watch?v=cTFVVDApei0&amp;t=0s" data-t="0" data-s="s1">▶ この章を動画で見る（0:00から）</a></p>
