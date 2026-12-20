@@ -16,6 +16,9 @@
 .quick a { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel); text-decoration:none; color:inherit; }
 .quick .go { flex:none; font-size:.8rem; font-weight:700; color:var(--accent); }
 .phone { max-width:360px; margin-left:auto; margin-right:auto; }
+.phone img, .wide img { border:1px solid #d9dee3; border-radius:12px; }
+.wide { max-width:640px; margin-left:auto; margin-right:auto; }
+.wide img { width:100%; height:auto; }
 figcaption { font-size:.85rem; margin-top:6px; }
 .menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0; }
 .cell { border:1.5px solid var(--line); border-radius:6px; background:var(--panel); padding:10px 6px; text-align:center; display:grid; gap:2px; min-width:0; }
@@ -94,8 +97,10 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
       <dt>ログインID・パスワード</dt><dd>別にお送りしています</dd>
     </dl>
     <p>今のログインIDは仮のものです。お店のメールアドレスを教えていただければ、そちらに替えます。スマホのホーム画面に登録しておくと便利です。パスワードを忘れたときは、ログイン画面の「パスワードを忘れた場合」から設定し直せます。</p>
-    <figure class="phone"><img src="../img/keiro/k1_menu.jpg" alt="Keiroのホーム。いちばん下に5つのメニュー"><figcaption>Keiroを開いた画面（お店の名前と数字は見本です）。赤い枠がメニューです</figcaption></figure>
+    <figure class="phone"><img src="../img/amarant/s_login.jpg" alt="Keiroのログイン画面。メールアドレスとパスワードの欄" loading="lazy"><figcaption>Keiroのログイン画面。ログインIDとパスワードを入れて「ログイン」を押します</figcaption></figure>
+<figure class="phone"><img src="../img/amarant/s_home.jpg" alt="Keiroのホーム。いちばん下に5つのメニュー" loading="lazy"><figcaption>ログインすると出る「ホーム」（お店の実際の画面です）。いちばん下に「ホーム・お客様対応・送る・自動で返す・集客」のメニューが並びます。「設定」は右上です</figcaption></figure>
 <h3>新着のお知らせを自分のLINEで受け取る</h3>
+<figure class="phone"><img src="../img/amarant/s_inbox.jpg" alt="Keiroのお客様対応の画面。受信箱と、新着メッセージのお知らせ先" loading="lazy"><figcaption>下のメニュー「お客様対応」を押した画面（お店の実際の画面です）。赤い枠の「通知先を変更する」から、お知らせを受け取る方を選びます。お客様のお名前は隠しています</figcaption></figure>
     <ol>
       <li>ご自分のLINEで、お店の公式LINEを友だち追加しておく</li>
       <li>Keiroの下のメニュー「お客様対応」を押し、「受信箱」の「新着メッセージのお知らせ先」で「自分のLINEで受け取る（おすすめ）」を押す</li>
@@ -118,6 +123,7 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
   <h2 id="booking">3. ご予約・キャストの応募が届いたとき</h2>
     <p>お客様はメニューの「予約する」から、フォームでご予約を送ります。お客様には「ご予約はまだ決まっていません。お店で確認でき次第、このトークでお返事します」と自動で返しています。<b>お店からの返事で、ご予約が決まります。</b></p>
     <h3>届いたご予約を見る</h3>
+<figure class="phone"><img src="../img/amarant/s_forms.jpg" alt="Keiroの集客の画面。回答フォームの一覧" loading="lazy"><figcaption>下のメニュー「集客」→「回答フォーム」（お店の実際の画面です）。「ご予約」と「キャストの応募」の2つが並んでいます。見たいほうの回答を開きます</figcaption></figure>
     <p>Keiroの「集客・販促」→「回答フォーム」で、「ご予約」の回答を開きます。届く内容は次のとおりです。</p>
     <ul><li>お名前（ニックネーム可）</li><li>ご来店の日と時刻</li><li>人数</li><li>はじめてか、2回目以上か</li><li>ご要望・ご質問（書いていない方もいます）</li></ul>
     <h3>決まったときの返事の例（そのまま使えます）</h3>
@@ -133,12 +139,15 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
 【日付・時刻】でしたらご用意できますが、いかがでしょうか。</pre>
     <button class="cp" type="button" data-copy="tpl-full">この文をコピー</button>
     <h3>前日のお知らせを付ける</h3>
+<figure class="phone"><img src="../img/amarant/s_reminders.jpg" alt="Keiroの送るの画面。リマインダ配信の一覧" loading="lazy"><figcaption>下のメニュー「送る」→「予約の前日などに自動で送る」（お店の実際の画面です）。「予約リマインド（自動）」が用意してあります</figcaption></figure>
     <p>ご予約が決まったら、Keiroの「お客様対応」→「友だちの一覧」で、そのお客様の行の「リマインダ」を押し、ご来店の日を登録してください。前日の18時に、ご予約のお知らせと遅れたときのお願いが自動で届きます。</p>
     <h3>キャストの応募</h3>
     <p>メニューの「求人情報」のフォームから届きます。「回答フォーム」の「キャストの応募」で見られます。面接や体験入店の日は、チャットで応募の方とご相談ください。</p>
   
 
   <h2 id="auto">4. 自動で動いていること <span class="who w-shop">お店での作業はいりません</span></h2>
+<figure class="phone"><img src="../img/amarant/s_steps.jpg" alt="Keiroの送るの画面。ステップ配信の一覧" loading="lazy"><figcaption>下のメニュー「送る」→「友だち追加のあとに自動で届く案内」（お店の実際の画面です）。はじめての方・来たことがある方・求人を見た方などに分けて、自動で届きます</figcaption></figure>
+<figure class="phone"><img src="../img/amarant/s_autoreply.jpg" alt="Keiroの自動で返すの画面。キーワード自動応答" loading="lazy"><figcaption>下のメニュー「自動で返す」（お店の実際の画面です）。お客様が「予約」などの言葉を送ると、決めた返事が自動で届きます</figcaption></figure>
     <p>友だち追加のすぐあとに「あてはまるものを押してください」と聞き、押したボタンに合わせて、日をおいてご案内が届きます。</p>
     <div class="tw"><table class="pat">
       <tr><th>だれに・いつ</th><th>自動で届く内容</th></tr>
@@ -155,6 +164,7 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
   
 
   <h2 id="menu">5. お客様の画面（下のメニュー）</h2>
+<figure class="phone"><img src="../img/amarant/s_preview.jpg" alt="Keiroのお客さま体験プレビュー。友だち追加の直後にお客様に届く文" loading="lazy"><figcaption>お客様が友だち追加した直後に見る画面（お店の実際の画面です）。Keiroの「設定」→「お客さま体験プレビュー」で、いつでも確かめられます</figcaption></figure>
     <p>トーク画面の下に出るメニューです。押すと、それぞれの案内が自動で返ります。</p>
     <div class="menu" role="list">
       <div class="cell main" role="listitem"><b>予約する</b><span>日・時刻・人数を送る</span></div>
@@ -169,6 +179,7 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
   <h2 id="news">6. お知らせを送るとき <span class="who w-shop">ダンサーが替わるときなど</span></h2>
     <p>ダンサーの出演・イベント・臨時のお休みなどのお知らせは、<b>自動では送られません</b>。送りたいときに、その都度お店の方が送ります。写真や動画もいっしょに送れます。</p>
     <h3>ふだんのお知らせ（写真・動画つきもこちら）</h3>
+<figure class="wide"><img src="../img/amarant/s_line_message.jpg" alt="LINE公式アカウントのメッセージ配信の入力欄。文字・写真・動画などのボタンが並ぶ" loading="lazy"><figcaption>LINE公式アカウントの「メッセージ配信」の入力欄（パソコンの画面です）。上に並ぶボタンで、文字・写真・動画などを選びます。スマホのアプリでは並び方が少しちがいます</figcaption></figure>
     <ol>
       <li>「LINE公式アカウント」のアプリを開き、「メッセージ配信」から新しいメッセージを作る</li>
       <li>文・写真・動画を入れる（文は1つの吹き出しに500文字まで）</li>
@@ -183,7 +194,7 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
         <li>最後に「ご予約は下のメニューの『予約する』から」とひとこと入れると、予約につながりやすくなります</li>
       </ul></div>
     <h3>相手をしぼって送りたいとき</h3>
-<figure class="phone"><img src="../img/keiro/k3_broadcast.jpg" alt="Keiroの送るの画面。一斉配信の本文と対象の欄"><figcaption>Keiroの「送る」→「一斉配信」（見本の画面です）</figcaption></figure>
+<figure class="phone"><img src="../img/amarant/s_broadcast.jpg" alt="Keiroの送るの画面。一斉配信の本文・対象・試し送りの欄" loading="lazy"><figcaption>下のメニュー「送る」→「お知らせを送る（一斉配信）」（お店の実際の画面です）。1 本文を書く　2 送る相手を選ぶ　3「まず自分に試し送り」で見え方を確かめる　の順に進めます</figcaption></figure>
     <p>「来たことがある方だけ」のように、相手を選んで送りたいときは、Keiroの「送る」→「一斉配信」を使います。文と写真1枚まで送れます。「まず自分に試し送り」で、先にご自分のLINEで見え方を確かめられます。使い方が分からなければ、しっとるに文を送ってください。こちらで送る準備をします。</p>
     <div class="box warn"><b>送ったお知らせは取り消せません</b><br>送る前に、相手・日時・ダンサーの名前・文が合っているか確かめてください。迷ったときは、しっとるに文を送っていただければ、送る前に見ます。</p></div>
     <div class="box">
@@ -214,7 +225,7 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
       <figure class="qr"><img src="../img/amarant/qr_receipt.png" alt="レシート用の友だち追加QRコード" width="150" height="150"><figcaption><b>レシート用</b><span>レシート・名刺など、お会計のときにお渡しするもの</span><span class="url">https://keiro.s-toru.com/c/lnk_95efe080ef36e6690afc76ef</span><button class="cp" type="button" data-text="https://keiro.s-toru.com/c/lnk_95efe080ef36e6690afc76ef" data-label="URLをコピー">URLをコピー</button></figcaption></figure>
     </div>
     <p>QRコードは、このページの画像を長押しして保存できます。Keiroの「集客・販促」→「作った入口の一覧（計測リンク）」でも見られます。貼ったら一度ご自分のスマホで読み取って、友だち追加の画面が出るか確かめてください。</p>
-    <figure class="phone"><img src="../img/keiro/k4_links.jpg" alt="Keiroの集客の画面。計測リンクの一覧"><figcaption>Keiroの「集客・販促」。入口ごとの数字が見られます（見本の画面です）</figcaption></figure>
+    <figure class="phone"><img src="../img/amarant/s_links.jpg" alt="Keiroの集客の画面。計測リンクの一覧" loading="lazy"><figcaption>下のメニュー「集客」（お店の実際の画面です）。店頭・Instagram・チラシ・レシートの4つの入口が並び、入口ごとの数字が見られます</figcaption></figure>
 <h3>QRコードのほかに友だちを増やす方法</h3>
     <div class="tw"><table class="pat">
       <tr><th>場面</th><th>やり方</th><th>使う入口</th></tr>
@@ -233,10 +244,12 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
   
 
   <h2 id="home">8. Keiroで数字を見る <span class="who w-shop">ときどき</span></h2>
+<figure class="phone"><img src="../img/amarant/s_analytics.jpg" alt="Keiroのホームの画面。集客の成績表" loading="lazy"><figcaption>下のメニュー「ホーム」→「集客の成績表」（お店の実際の画面です）。友だちの数、ブロックの割合、送った数がひと目で分かります</figcaption></figure>
     <p>Keiroにログインして最初に出る「ホーム」で、友だちが増えた数と、どの入口から来たかが見られます。どの宣伝が効いているかが分かるので、ときどき見てみてください。どこを押せばよいか分からないときは、ホームの「やりたいことを書いてください」に「お知らせを送りたい」のように書いて「探す」を押すと、その画面に進めます。</p>
   
 
   <h2 id="keep">9. さわらないでいただきたいところ</h2>
+<figure class="phone"><img src="../img/amarant/s_settings.jpg" alt="Keiroの設定の画面。LINEとつなぐ設定" loading="lazy"><figcaption>右上の「設定」→「LINE・広告とつなぐ設定」（お店の実際の画面です）。ここはLINEとKeiroをつないでいる所です。書き換えると届かなくなるので、さわらないでください</figcaption></figure>
     <p>次のところは、変えると公式LINEが思ったように動かなくなることがあります。変えたいときは、しっとるにご相談ください。</p>
     <div class="tw"><table class="pat">
       <tr><th>場所</th><th>変えるとどうなるか</th></tr>
