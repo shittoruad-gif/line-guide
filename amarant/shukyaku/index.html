@@ -24,6 +24,7 @@ figcaption { font-size:.85rem; margin-top:6px; }
 .qrs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
 .qr { margin:0; background:#fff; color:#1d2a33; border:1px solid var(--line); border-radius:6px; padding:12px; text-align:center; min-width:0; }
 .qr img { width:150px; height:150px; max-width:100%; image-rendering:pixelated; border:0; }
+.qr .cp { margin-top:6px; font-size:.85rem; padding:6px 14px; }
 .qr figcaption b { display:block; font-size:1rem; color:#1f6f78; } .qr figcaption span { display:block; font-size:.76rem; color:#5b6770; line-height:1.5; overflow-wrap:anywhere; }
 .msg { margin:8px 0 14px; white-space:pre-wrap; font-family:var(--f-body); font-size:.93rem; line-height:1.8; background:var(--accent-soft); border-radius:6px; padding:12px 14px; }
 dl.faq dt { font-weight:700; margin-top:14px; } dl.faq dt::before { content:"Q. "; color:var(--accent); } dl.faq dd { margin:2px 0 0; }
@@ -183,10 +184,11 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
 <script>
 document.querySelectorAll('.cp').forEach(function (btn) {
   btn.addEventListener('click', function () {
-    var el = document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
-    var done = function () { btn.textContent = 'コピーしました'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'この文をコピー'; btn.classList.remove('done'); }, 1600); };
-    var select = function () { var r = document.createRange(); r.selectNodeContents(el); var g = window.getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent = '文を選びました。長押しでコピーできます'; };
-    try { navigator.clipboard.writeText(el.textContent).then(done, select); } catch (e) { select(); }
+    var label = btn.getAttribute('data-label') || 'この文をコピー'; var direct = btn.getAttribute('data-text');
+    var el = direct ? btn.previousElementSibling : document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
+    var done = function () { btn.textContent = 'コピーしました'; btn.classList.add('done'); setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1600); };
+    var select = function () { var r = document.createRange(); r.selectNodeContents(el); var g = window.getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent = '選びました。長押しでコピーできます'; };
+    try { navigator.clipboard.writeText(direct || el.textContent).then(done, select); } catch (e) { select(); }
   });
 });
 </script>

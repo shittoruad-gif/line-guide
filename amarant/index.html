@@ -24,6 +24,7 @@ figcaption { font-size:.85rem; margin-top:6px; }
 .qrs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
 .qr { margin:0; background:#fff; color:#1d2a33; border:1px solid var(--line); border-radius:6px; padding:12px; text-align:center; min-width:0; }
 .qr img { width:150px; height:150px; max-width:100%; image-rendering:pixelated; border:0; }
+.qr .cp { margin-top:6px; font-size:.85rem; padding:6px 14px; }
 .qr figcaption b { display:block; font-size:1rem; color:#1f6f78; } .qr figcaption span { display:block; font-size:.76rem; color:#5b6770; line-height:1.5; overflow-wrap:anywhere; }
 .msg { margin:8px 0 14px; white-space:pre-wrap; font-family:var(--f-body); font-size:.93rem; line-height:1.8; background:var(--accent-soft); border-radius:6px; padding:12px 14px; }
 dl.faq dt { font-weight:700; margin-top:14px; } dl.faq dt::before { content:"Q. "; color:var(--accent); } dl.faq dd { margin:2px 0 0; }
@@ -207,10 +208,10 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
     <p>友だち追加の入口は、置き場所ごとに別々に用意しています。どこから友だちが増えたかを、Keiroで数えるためです。</p>
     <div class="box warn"><b>LINEのアプリの「友だちを増やす」のQRコードは使わないでください</b><br>アプリで出せるQRコードやURLから友だちになった方は、どこから来たかが数えられません。下の4つのQRコードかURLをお使いください。</p></div>
     <div class="qrs">
-      <figure class="qr"><img src="../img/amarant/qr_store.png" alt="店頭用の友だち追加QRコード" width="150" height="150"><figcaption><b>店頭用</b><span>入口・テーブル・レジ横のポスターやPOP。スタッフのスマホにも保存</span><span class="url">https://keiro.s-toru.com/c/lnk_b45ca965f5465ff7a166676f</span></figcaption></figure>
-      <figure class="qr"><img src="../img/amarant/qr_instagram.png" alt="Instagram用の友だち追加QRコード" width="150" height="150"><figcaption><b>Instagram用</b><span>プロフィールのリンク・ストーリーズ・DMでの案内</span><span class="url">https://keiro.s-toru.com/c/lnk_6b6bcaa85265d372ef6045f9</span></figcaption></figure>
-      <figure class="qr"><img src="../img/amarant/qr_flyer.png" alt="チラシ・ハガキ用の友だち追加QRコード" width="150" height="150"><figcaption><b>チラシ・ハガキ用</b><span>配るチラシ、イベントのご案内のハガキ</span><span class="url">https://keiro.s-toru.com/c/lnk_a678102d8565a132f320b29e</span></figcaption></figure>
-      <figure class="qr"><img src="../img/amarant/qr_receipt.png" alt="レシート用の友だち追加QRコード" width="150" height="150"><figcaption><b>レシート用</b><span>レシート・名刺など、お会計のときにお渡しするもの</span><span class="url">https://keiro.s-toru.com/c/lnk_95efe080ef36e6690afc76ef</span></figcaption></figure>
+      <figure class="qr"><img src="../img/amarant/qr_store.png" alt="店頭用の友だち追加QRコード" width="150" height="150"><figcaption><b>店頭用</b><span>入口・テーブル・レジ横のポスターやPOP。スタッフのスマホにも保存</span><span class="url">https://keiro.s-toru.com/c/lnk_b45ca965f5465ff7a166676f</span><button class="cp" type="button" data-text="https://keiro.s-toru.com/c/lnk_b45ca965f5465ff7a166676f" data-label="URLをコピー">URLをコピー</button></figcaption></figure>
+      <figure class="qr"><img src="../img/amarant/qr_instagram.png" alt="Instagram用の友だち追加QRコード" width="150" height="150"><figcaption><b>Instagram用</b><span>プロフィールのリンク・ストーリーズ・DMでの案内</span><span class="url">https://keiro.s-toru.com/c/lnk_6b6bcaa85265d372ef6045f9</span><button class="cp" type="button" data-text="https://keiro.s-toru.com/c/lnk_6b6bcaa85265d372ef6045f9" data-label="URLをコピー">URLをコピー</button></figcaption></figure>
+      <figure class="qr"><img src="../img/amarant/qr_flyer.png" alt="チラシ・ハガキ用の友だち追加QRコード" width="150" height="150"><figcaption><b>チラシ・ハガキ用</b><span>配るチラシ、イベントのご案内のハガキ</span><span class="url">https://keiro.s-toru.com/c/lnk_a678102d8565a132f320b29e</span><button class="cp" type="button" data-text="https://keiro.s-toru.com/c/lnk_a678102d8565a132f320b29e" data-label="URLをコピー">URLをコピー</button></figcaption></figure>
+      <figure class="qr"><img src="../img/amarant/qr_receipt.png" alt="レシート用の友だち追加QRコード" width="150" height="150"><figcaption><b>レシート用</b><span>レシート・名刺など、お会計のときにお渡しするもの</span><span class="url">https://keiro.s-toru.com/c/lnk_95efe080ef36e6690afc76ef</span><button class="cp" type="button" data-text="https://keiro.s-toru.com/c/lnk_95efe080ef36e6690afc76ef" data-label="URLをコピー">URLをコピー</button></figcaption></figure>
     </div>
     <p>QRコードは、このページの画像を長押しして保存できます。Keiroの「集客・販促」→「作った入口の一覧（計測リンク）」でも見られます。貼ったら一度ご自分のスマホで読み取って、友だち追加の画面が出るか確かめてください。</p>
     <figure class="phone"><img src="../img/keiro/k4_links.jpg" alt="Keiroの集客の画面。計測リンクの一覧"><figcaption>Keiroの「集客・販促」。入口ごとの数字が見られます（見本の画面です）</figcaption></figure>
@@ -313,10 +314,11 @@ dl.facts { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; } dl.fact
 <script>
 document.querySelectorAll('.cp').forEach(function (btn) {
   btn.addEventListener('click', function () {
-    var el = document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
-    var done = function () { btn.textContent = 'コピーしました'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'この文をコピー'; btn.classList.remove('done'); }, 1600); };
-    var select = function () { var r = document.createRange(); r.selectNodeContents(el); var g = window.getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent = '文を選びました。長押しでコピーできます'; };
-    try { navigator.clipboard.writeText(el.textContent).then(done, select); } catch (e) { select(); }
+    var label = btn.getAttribute('data-label') || 'この文をコピー'; var direct = btn.getAttribute('data-text');
+    var el = direct ? btn.previousElementSibling : document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
+    var done = function () { btn.textContent = 'コピーしました'; btn.classList.add('done'); setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1600); };
+    var select = function () { var r = document.createRange(); r.selectNodeContents(el); var g = window.getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent = '選びました。長押しでコピーできます'; };
+    try { navigator.clipboard.writeText(direct || el.textContent).then(done, select); } catch (e) { select(); }
   });
 });
 </script>
